@@ -16,6 +16,8 @@
     <DebugSymbols>false</DebugSymbols>
     <RimWorldDir Condition="'$(RimWorldDir)' == ''">..\..\..\..</RimWorldDir>
     <HarmonyPath Condition="'$(HarmonyPath)' == ''">..\..\..\..\..\..\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll</HarmonyPath>
+    <!-- MSS Flavour Pack (PawnPortability). Override if it lives elsewhere, e.g. the Workshop folder. -->
+    <MssfpPath Condition="'$(MssfpPath)' == ''">..\..\..\MrSamuelStreamerFlavourPack\1.7\Assemblies\MSSFP.dll</MssfpPath>
   </PropertyGroup>
 
   <ItemGroup>
@@ -33,6 +35,10 @@
     </Reference>
     <Reference Include="0Harmony">
       <HintPath>$(HarmonyPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MSSFP">
+      <HintPath>$(MssfpPath)</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>

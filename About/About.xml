@@ -23,6 +23,10 @@
       <displayName>Big and Small - Genes &amp; More</displayName>
       <steamWorkshopUrl>steam://url/CommunityFilePage/2920751126</steamWorkshopUrl>
     </li>
+    <li>
+      <packageId>MSS.FlavourPack</packageId>
+      <displayName>Mr Samuel Streamer Flavour Pack</displayName>
+    </li>
   </modDependencies>
   <loadAfter>
     <li>Ludeon.RimWorld.Biotech</li>
@@ -31,5 +35,6 @@
     <li>vanillaexpanded.vmemese</li>
     <li>MSS.FlavourPack</li>
     <li>myf.lightseeker</li>
+    <li>SmashPhil.VehicleFramework</li>
   </loadAfter>
 </ModMetaData>
