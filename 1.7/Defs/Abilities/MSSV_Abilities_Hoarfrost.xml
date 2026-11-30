@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <AbilityDef>
+    <defName>MSSV_PsychicHeatstrokeWave</defName>
+    <label>psychic heatstroke wave</label>
+    <description>Release an intense psychic mirage wave that tricks nearby minds into feeling lethal heatstroke, driving victims into a frenzy where they rapidly tear off their clothing in the freezing blizzard.</description>
+    <iconPath>UI/Abilities/MSSV_HeatstrokeWave</iconPath>
+    <cooldownTicksRange>780</cooldownTicksRange>
+    <aiCanUse>false</aiCanUse>
+    <ai_SearchAOEForTargets>true</ai_SearchAOEForTargets>
+    <targetRequired>false</targetRequired>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <showCastingProgressBar>false</showCastingProgressBar>
+    <jobDef>CastAbilityOnThingWithoutWeapon</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.5</warmupTime>
+      <range>6.5</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="Fimbulwinter.CompProperties_AbilityPsychicHeatstrokeWave">
+        <radius>6.5</radius>
+      </li>
+    </comps>
+  </AbilityDef>
+
+</Defs>

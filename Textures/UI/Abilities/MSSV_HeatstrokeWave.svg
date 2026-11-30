@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="128"
+   height="128"
+   viewBox="0 0 33.866666 33.866666"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="MSSV_HeatstrokeWave.svg"
+   inkscape:export-filename="MSSV_HeatstrokeWave.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="px"
+     inkscape:zoom="1.5508832"
+     inkscape:cx="79.30965"
+     inkscape:cy="40.944413"
+     inkscape:window-width="2560"
+     inkscape:window-height="1368"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern21"
+       preserveAspectRatio="xMidYMid"
+       id="pattern34"
+       patternTransform="matrix(0.26458333,0,0,0.26458333,22.602195,-14.980997)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern21-77"
+       preserveAspectRatio="xMidYMid"
+       id="pattern33"
+       patternTransform="matrix(0.26458333,0,0,0.26458333,-17.462497,8.1503716)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern21-49"
+       preserveAspectRatio="xMidYMid"
+       id="pattern32"
+       patternTransform="matrix(0.26458333,0,0,0.26458333,-6.7271943,14.348401)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern21-72"
+       preserveAspectRatio="xMidYMid"
+       id="pattern31"
+       patternTransform="matrix(0.26458333,0,0,0.26458333,5.6688665,14.348401)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern21-5"
+       preserveAspectRatio="xMidYMid"
+       id="pattern30"
+       patternTransform="matrix(0.26458333,0,0,0.26458333,16.404168,8.1503714)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern21-20"
+       preserveAspectRatio="xMidYMid"
+       id="pattern29"
+       patternTransform="matrix(0.26458333,0,0,0.26458333,22.602197,-2.5849313)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern21-29"
+       preserveAspectRatio="xMidYMid"
+       id="pattern27"
+       patternTransform="matrix(0.26458333,0,0,0.26458333,16.404167,-25.716293)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern21-2"
+       preserveAspectRatio="xMidYMid"
+       id="pattern26"
+       patternTransform="matrix(0.26458333,0,0,0.26458333,5.6688629,-31.914322)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern21-9"
+       preserveAspectRatio="xMidYMid"
+       id="pattern25"
+       patternTransform="matrix(0.26458333,0,0,0.26458333,-6.7271933,-31.914324)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern21-0"
+       preserveAspectRatio="xMidYMid"
+       id="pattern24"
+       patternTransform="matrix(0.26458333,0,0,0.26458333,-17.462498,-25.716293)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern21-1"
+       preserveAspectRatio="xMidYMid"
+       id="pattern23"
+       patternTransform="matrix(0.26458333,0,0,0.26458333,-23.660527,-14.980989)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern21-7"
+       preserveAspectRatio="xMidYMid"
+       id="pattern22"
+       patternTransform="matrix(0.26458333,0,0,0.26458333,-23.660529,-2.5849318)" />
+    <linearGradient
+       id="linearGradient1"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:0;"
+         offset="0"
+         id="stop1" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:0;"
+         offset="0.54999721"
+         id="stop20" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:1;"
+         offset="0.54999721"
+         id="stop19" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:1;"
+         offset="0.59777385"
+         id="stop18" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:0;"
+         offset="0.59777385"
+         id="stop17" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:0;"
+         offset="0.64565694"
+         id="stop16" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:1;"
+         offset="0.64565694"
+         id="stop15" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:1;"
+         offset="0.70298499"
+         id="stop14" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:0.12156863;"
+         offset="0.70298499"
+         id="stop13" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:0;"
+         offset="0.74943441"
+         id="stop12" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:1;"
+         offset="0.74943441"
+         id="stop11" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:1;"
+         offset="0.79544687"
+         id="stop10" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:0.07843137;"
+         offset="0.79544687"
+         id="stop9" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:0;"
+         offset="0.84741265"
+         id="stop8" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:1;"
+         offset="0.84741265"
+         id="stop7" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:1;"
+         offset="0.89708221"
+         id="stop6" />
+      <stop
+         style="stop-color:#fcfdfe;stop-opacity:0.06666667;"
+         offset="0.89708221"
+         id="stop5" />
+      <stop
+         style="stop-color:#ffffff;stop-opacity:0;"
+         offset="0.95237458"
+         id="stop4" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:1;"
+         offset="0.95237458"
+         id="stop3" />
+      <stop
+         style="stop-color:#dfedfe;stop-opacity:1;"
+         offset="1"
+         id="stop2" />
+    </linearGradient>
+    <rect
+       x="20.289247"
+       y="17.09768"
+       width="107.71075"
+       height="110.90232"
+       id="rect1" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient1"
+       id="radialGradient2"
+       cx="16.933332"
+       cy="16.933332"
+       fx="16.933332"
+       fy="16.933332"
+       r="16.933332"
+       gradientUnits="userSpaceOnUse" />
+    <pattern
+       patternUnits="userSpaceOnUse"
+       width="3.9999877"
+       height="13.349499"
+       patternTransform="translate(62.000006,30.078502)"
+       preserveAspectRatio="xMidYMid"
+       id="pattern21">
+      <path
+         style="fill:none;stroke:#dfedfe;stroke-width:3.99999;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill"
+         d="m 1.9999939,11.349505 c 0,-9.3495111 0,-9.3495111 0,-9.3495111"
+         id="path21" />
+    </pattern>
+    <pattern
+       patternUnits="userSpaceOnUse"
+       width="3.9999877"
+       height="13.349499"
+       patternTransform="translate(62.000006,30.078502)"
+       preserveAspectRatio="xMidYMid"
+       id="pattern21-7">
+      <path
+         style="fill:none;stroke:#dfedfe;stroke-width:3.99999;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill"
+         d="m 1.9999939,11.349505 c 0,-9.3495111 0,-9.3495111 0,-9.3495111"
+         id="path21-5" />
+    </pattern>
+    <pattern
+       patternUnits="userSpaceOnUse"
+       width="3.9999877"
+       height="13.349499"
+       patternTransform="translate(62.000006,30.078502)"
+       preserveAspectRatio="xMidYMid"
+       id="pattern21-1">
+      <path
+         style="fill:none;stroke:#dfedfe;stroke-width:3.99999;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill"
+         d="m 1.9999939,11.349505 c 0,-9.3495111 0,-9.3495111 0,-9.3495111"
+         id="path21-2" />
+    </pattern>
+    <pattern
+       patternUnits="userSpaceOnUse"
+       width="3.9999877"
+       height="13.349499"
+       patternTransform="translate(62.000006,30.078502)"
+       preserveAspectRatio="xMidYMid"
+       id="pattern21-0">
+      <path
+         style="fill:none;stroke:#dfedfe;stroke-width:3.99999;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill"
+         d="m 1.9999939,11.349505 c 0,-9.3495111 0,-9.3495111 0,-9.3495111"
+         id="path21-6" />
+    </pattern>
+    <pattern
+       patternUnits="userSpaceOnUse"
+       width="3.9999877"
+       height="13.349499"
+       patternTransform="translate(62.000006,30.078502)"
+       preserveAspectRatio="xMidYMid"
+       id="pattern21-9">
+      <path
+         style="fill:none;stroke:#dfedfe;stroke-width:3.99999;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill"
+         d="m 1.9999939,11.349505 c 0,-9.3495111 0,-9.3495111 0,-9.3495111"
+         id="path21-20" />
+    </pattern>
+    <pattern
+       patternUnits="userSpaceOnUse"
+       width="3.9999877"
+       height="13.349499"
+       patternTransform="translate(62.000006,30.078502)"
+       preserveAspectRatio="xMidYMid"
+       id="pattern21-2">
+      <path
+         style="fill:none;stroke:#dfedfe;stroke-width:3.99999;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill"
+         d="m 1.9999939,11.349505 c 0,-9.3495111 0,-9.3495111 0,-9.3495111"
+         id="path21-28" />
+    </pattern>
+    <pattern
+       patternUnits="userSpaceOnUse"
+       width="3.9999877"
+       height="13.349499"
+       patternTransform="translate(62.000006,30.078502)"
+       preserveAspectRatio="xMidYMid"
+       id="pattern21-29">
+      <path
+         style="fill:none;stroke:#dfedfe;stroke-width:3.99999;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill"
+         d="m 1.9999939,11.349505 c 0,-9.3495111 0,-9.3495111 0,-9.3495111"
+         id="path21-3" />
+    </pattern>
+    <pattern
+       patternUnits="userSpaceOnUse"
+       width="3.9999877"
+       height="13.349499"
+       patternTransform="translate(62.000006,30.078502)"
+       preserveAspectRatio="xMidYMid"
+       id="pattern21-4">
+      <path
+         style="fill:none;stroke:#dfedfe;stroke-width:3.99999;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill"
+         d="m 1.9999939,11.349505 c 0,-9.3495111 0,-9.3495111 0,-9.3495111"
+         id="path21-50" />
+    </pattern>
+    <pattern
+       patternUnits="userSpaceOnUse"
+       width="3.9999877"
+       height="13.349499"
+       patternTransform="translate(62.000006,30.078502)"
+       preserveAspectRatio="xMidYMid"
+       id="pattern21-20">
+      <path
+         style="fill:none;stroke:#dfedfe;stroke-width:3.99999;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill"
+         d="m 1.9999939,11.349505 c 0,-9.3495111 0,-9.3495111 0,-9.3495111"
+         id="path21-68" />
+    </pattern>
+    <pattern
+       patternUnits="userSpaceOnUse"
+       width="3.9999877"
+       height="13.349499"
+       patternTransform="translate(62.000006,30.078502)"
+       preserveAspectRatio="xMidYMid"
+       id="pattern21-5">
+      <path
+         style="fill:none;stroke:#dfedfe;stroke-width:3.99999;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill"
+         d="m 1.9999939,11.349505 c 0,-9.3495111 0,-9.3495111 0,-9.3495111"
+         id="path21-0" />
+    </pattern>
+    <pattern
+       patternUnits="userSpaceOnUse"
+       width="3.9999877"
+       height="13.349499"
+       patternTransform="translate(62.000006,30.078502)"
+       preserveAspectRatio="xMidYMid"
+       id="pattern21-72">
+      <path
+         style="fill:none;stroke:#dfedfe;stroke-width:3.99999;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill"
+         d="m 1.9999939,11.349505 c 0,-9.3495111 0,-9.3495111 0,-9.3495111"
+         id="path21-26" />
+    </pattern>
+    <pattern
+       patternUnits="userSpaceOnUse"
+       width="3.9999877"
+       height="13.349499"
+       patternTransform="translate(62.000006,30.078502)"
+       preserveAspectRatio="xMidYMid"
+       id="pattern21-49">
+      <path
+         style="fill:none;stroke:#dfedfe;stroke-width:3.99999;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill"
+         d="m 1.9999939,11.349505 c 0,-9.3495111 0,-9.3495111 0,-9.3495111"
+         id="path21-09" />
+    </pattern>
+    <pattern
+       patternUnits="userSpaceOnUse"
+       width="3.9999877"
+       height="13.349499"
+       patternTransform="translate(62.000006,30.078502)"
+       preserveAspectRatio="xMidYMid"
+       id="pattern21-77">
+      <path
+         style="fill:none;stroke:#dfedfe;stroke-width:3.99999;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill"
+         d="m 1.9999939,11.349505 c 0,-9.3495111 0,-9.3495111 0,-9.3495111"
+         id="path21-67" />
+    </pattern>
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <circle
+       style="fill:url(#radialGradient2);stroke-width:0.0661458;stroke-linecap:round;paint-order:markers stroke fill"
+       id="path1"
+       cx="16.933332"
+       cy="16.933332"
+       r="16.933332" />
+    <circle
+       style="fill:none;stroke:#dfedfe;stroke-width:0.754218;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill"
+       id="path20"
+       cx="16.933332"
+       cy="16.933332"
+       r="3.9057267" />
+    <rect
+       style="fill:url(#pattern34);stroke:none;stroke-width:0.264583"
+       width="1.0583301"
+       height="3.5320549"
+       x="22.602196"
+       y="-14.980996"
+       id="rect21"
+       transform="rotate(60.000015)" />
+    <rect
+       style="fill:url(#pattern29);stroke:none;stroke-width:0.264583"
+       width="1.0583301"
+       height="3.5320549"
+       x="22.602198"
+       y="-2.5849311"
+       id="rect21-66"
+       transform="rotate(30.000001)" />
+    <rect
+       style="fill:url(#pattern30);stroke:none;stroke-width:0.264583"
+       width="1.0583301"
+       height="3.5320549"
+       x="16.404167"
+       y="8.1503716"
+       id="rect21-71" />
+    <rect
+       style="fill:url(#pattern31);stroke:none;stroke-width:0.264583"
+       width="1.0583301"
+       height="3.5320549"
+       x="5.6688671"
+       y="14.348401"
+       id="rect21-61"
+       transform="rotate(-29.999994)" />
+    <rect
+       style="fill:url(#pattern32);stroke:none;stroke-width:0.264583"
+       width="1.0583301"
+       height="3.5320549"
+       x="-6.7271953"
+       y="14.348401"
+       id="rect21-711"
+       transform="rotate(-60.000002)" />
+    <rect
+       style="fill:url(#pattern33);stroke:none;stroke-width:0.264583"
+       width="1.0583301"
+       height="3.5320549"
+       x="-17.462498"
+       y="8.1503716"
+       id="rect21-5"
+       transform="rotate(-90)" />
+    <rect
+       style="fill:url(#pattern22);stroke:none;stroke-width:0.264583"
+       width="1.0583301"
+       height="3.5320549"
+       x="-23.660528"
+       y="-2.5849321"
+       id="rect21-6"
+       transform="rotate(-120)" />
+    <rect
+       style="fill:url(#pattern23);stroke:none;stroke-width:0.264583"
+       width="1.0583301"
+       height="3.5320549"
+       x="-23.660528"
+       y="-14.980989"
+       id="rect21-9"
+       transform="rotate(-150)" />
+    <rect
+       style="fill:url(#pattern24);stroke:none;stroke-width:0.264583"
+       width="1.0583301"
+       height="3.5320549"
+       x="-17.462498"
+       y="-25.716293"
+       id="rect21-1"
+       transform="scale(-1)" />
+    <rect
+       style="fill:url(#pattern25);stroke:none;stroke-width:0.264583"
+       width="1.0583301"
+       height="3.5320549"
+       x="-6.7271934"
+       y="-31.914324"
+       id="rect21-7"
+       transform="rotate(150)" />
+    <rect
+       style="fill:url(#pattern26);stroke:none;stroke-width:0.264583"
+       width="1.0583301"
+       height="3.5320549"
+       x="5.6688633"
+       y="-31.914322"
+       id="rect21-3"
+       transform="rotate(120)" />
+    <rect
+       style="fill:url(#pattern27);stroke:none;stroke-width:0.264583"
+       width="1.0583301"
+       height="3.5320549"
+       x="16.404167"
+       y="-25.716293"
+       id="rect21-4"
+       transform="rotate(90)" />
+    <path
+       style="fill:none;stroke:#dfedfe;stroke-width:1.05833;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill"
+       d="m 14.083977,17.145055 h 0.965069 l 0.678564,-0.904752 0.874593,2.397593 1.085703,-3.58885 0.784119,1.990454 h 1.311891"
+       id="path34" />
+  </g>
+</svg>

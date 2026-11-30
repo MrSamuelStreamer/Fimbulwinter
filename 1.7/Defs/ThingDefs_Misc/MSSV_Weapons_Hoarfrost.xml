@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Main Weapon: Front Icicle Vents -->
+  <ThingDef ParentName="BaseGun">
+    <defName>MSSV_Gun_IcicleVents</defName>
+    <label>icicle vent array</label>
+    <description>Pressurized twin cryo-vents mounted on the front of a hoarfrost mechanoid. They flash-freeze ambient moisture into razor-sharp icicle spears and launch them in rapid bursts that pierce armor and chill targets with frostbite.</description>
+    <graphicData>
+      <texPath>Things/Projectile/MSSV_Icicle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tradeability>None</tradeability>
+    <destroyOnDrop>true</destroyOnDrop>
+    <relicChance>0</relicChance>
+    <techLevel>Spacer</techLevel>
+    <statBases>
+      <MarketValue>1500</MarketValue>
+      <Mass>12</Mass>
+      <AccuracyTouch>0.72</AccuracyTouch>
+      <AccuracyShort>0.86</AccuracyShort>
+      <AccuracyMedium>0.88</AccuracyMedium>
+      <AccuracyLong>0.82</AccuracyLong>
+      <RangedWeapon_Cooldown>2.2</RangedWeapon_Cooldown>
+    </statBases>
+    <weaponTags>
+      <li>MSSV_HoarfrostIcicleVents</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>Ranged</li>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>MSSV_Bullet_Icicle</defaultProjectile>
+        <warmupTime>1.6</warmupTime>
+        <range>34.9</range>
+        <burstShotCount>4</burstShotCount>
+        <ticksBetweenBurstShots>7</ticksBetweenBurstShots>
+        <soundCast>Shot_NeedleGun</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>4</muzzleFlashScale>
+      </li>
+    </verbs>
+    <!-- Weak melee tool so Hoarfrost stays poor in melee -->
+    <tools>
+      <li>
+        <label>vent casing</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>5</power>
+        <cooldownTime>3.0</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>MSSV_Bullet_Icicle</defName>
+    <label>razor icicle</label>
+    <thingClass>Fimbulwinter.Projectile_Icicle</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/MSSV_Icicle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Cut</damageDef>
+      <damageAmountBase>10</damageAmountBase>
+      <armorPenetrationBase>0.32</armorPenetrationBase>
+      <stoppingPower>1.0</stoppingPower>
+      <speed>72</speed>
+    </projectile>
+  </ThingDef>
+
+  <!-- Secondary Weapon (Built-in Turret): Freezing Cryo-Orb Projector -->
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>MSSV_Gun_CryoOrbLauncher</defName>
+    <label>cryo-orb projector</label>
+    <description>An auxiliary cryogenic projector that condenses supercooled slush into volatile freezing orbs, blasting targets with frostbite and blanketing the impact zone in snow.</description>
+    <graphicData>
+      <texPath>Things/Projectile/MSSV_CryoOrb</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tradeability>None</tradeability>
+    <destroyOnDrop>true</destroyOnDrop>
+    <statBases>
+      <AccuracyTouch>0.65</AccuracyTouch>
+      <AccuracyShort>0.80</AccuracyShort>
+      <AccuracyMedium>0.82</AccuracyMedium>
+      <AccuracyLong>0.75</AccuracyLong>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>MSSV_Bullet_CryoOrb</defaultProjectile>
+        <range>32.9</range>
+        <minRange>4.9</minRange>
+        <defaultCooldownTime>8.5</defaultCooldownTime>
+        <forcedMissRadius>1.2</forcedMissRadius>
+        <soundCast>Shot_ChargeBlaster</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>7</muzzleFlashScale>
+        <linkedBodyPartsGroup>BulbTurret</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>MSSV_Bullet_CryoOrb</defName>
+    <label>cryo-shard orb</label>
+    <thingClass>Fimbulwinter.Projectile_CryoOrb</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/MSSV_CryoOrb</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.35</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Frostbite</damageDef>
+      <damageAmountBase>18</damageAmountBase>
+      <armorPenetrationBase>0.35</armorPenetrationBase>
+      <explosionRadius>2.4</explosionRadius>
+      <speed>36</speed>
+      <arcHeightFactor>0.4</arcHeightFactor>
+      <shadowSize>0.45</shadowSize>
+      <soundExplode>GestatorGlassShattered</soundExplode>
+    </projectile>
+  </ThingDef>
+
+  <!-- Liquid Nitrogen Puddle (leaked when Hoarfrost's side cryo-vials are shattered) -->
+  <ThingDef>
+    <defName>MSSV_LiquidNitrogen</defName>
+    <label>liquid nitrogen</label>
+    <description>A boiling pool of supercooled liquid nitrogen spilled from a ruptured cryo-vial. Anyone stepping through it suffers severe frostbite and rapid hypothermia until it evaporates.</description>
+    <thingClass>Fimbulwinter.LiquidNitrogenPuddle</thingClass>
+    <category>Ethereal</category>
+    <altitudeLayer>Filth</altitudeLayer>
+    <useHitPoints>false</useHitPoints>
+    <selectable>true</selectable>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData>
+      <texPath>Things/Filth/PoolSoft</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <color>(140, 225, 255, 200)</color>
+      <drawSize>2.0</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- Psychic Heatstroke Pulse Wave Visual Mote (fiery heat-mirage distortion ring like Apocriton) -->
+  <ThingDef ParentName="MoteGlowDistorted">
+    <defName>MSSV_Mote_HeatstrokePulse</defName>
+    <label>heatstroke pulse</label>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <graphicData>
+      <graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+      <shaderType>MoteApocritonPulse</shaderType>
+      <shaderParameters>
+        <_DistortionTex>/Other/Ripples</_DistortionTex>
+        <_PulseTex>/Things/Mote/ApocritonWaves</_PulseTex>
+        <_distortionIntensity>0.22</_distortionIntensity>
+        <_ScrollSpeed>-1.1</_ScrollSpeed>
+        <_ScrollScale>0.14</_ScrollScale>
+        <_distortionTint>(0.85, 0.32, 0.05, 0)</_distortionTint>
+        <_pulseSpeed>2.4</_pulseSpeed>
+      </shaderParameters>
+      <texPath>Things/Mote/PsychicDistortionApocriton</texPath>
+      <drawSize>2.2</drawSize>
+    </graphicData>
+    <mote>
+      <fadeInTime>0.15</fadeInTime>
+      <fadeOutTime>0.4</fadeOutTime>
+      <solidTime>0.55</solidTime>
+      <growthRate>6.5</growthRate>
+    </mote>
+  </ThingDef>
+
+</Defs>

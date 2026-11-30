@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Forced howling blizzard weather used by Hoarfrost and runaway Infinite Coolers (works with or without Odyssey) -->
+  <WeatherDef>
+    <defName>MSSV_HoarfrostBlizzardWeather</defName>
+    <label>hoarfrost blizzard</label>
+    <description>An unnatural, howling cryo-blizzard driven by mechanoid atmospheric manipulation. Blinding snow sharply reduces ranged accuracy and slows anyone trudging through it on foot.</description>
+    <isBad>true</isBad>
+    <temperatureRange>-999~999</temperatureRange>
+    <windSpeedFactor>1.75</windSpeedFactor>
+    <windSpeedOffset>1.25</windSpeedOffset>
+    <accuracyMultiplier>0.65</accuracyMultiplier>
+    <moveSpeedMultiplier>0.70</moveSpeedMultiplier>
+    <favorability>VeryBad</favorability>
+    <perceivePriority>2</perceivePriority>
+    <rainRate>1</rainRate>
+    <snowRate>1.65</snowRate>
+    <commonalityRainfallFactor>
+      <points>
+        <li>(0, 0)</li>
+        <li>(4000, 0)</li>
+      </points>
+    </commonalityRainfallFactor>
+    <ambientSounds>
+      <li>Ambient_Wind_Storm</li>
+    </ambientSounds>
+    <overlayClasses>
+      <li>WeatherOverlay_SnowHard</li>
+    </overlayClasses>
+    <skyColorsDay>
+      <sky>(0.68,0.74,0.82)</sky>
+      <shadow>(0.88,0.92,0.96)</shadow>
+      <overlay>(0.65,0.72,0.80)</overlay>
+      <saturation>0.8</saturation>
+    </skyColorsDay>
+    <skyColorsDusk>
+      <sky>(0.62,0.70,0.80)</sky>
+      <shadow>(0.88,0.92,0.96)</shadow>
+      <overlay>(0.55,0.62,0.72)</overlay>
+      <saturation>0.8</saturation>
+    </skyColorsDusk>
+    <skyColorsNightEdge>
+      <sky>(0.30,0.38,0.46)</sky>
+      <shadow>(0.88,0.92,0.96)</shadow>
+      <overlay>(0.45,0.52,0.62)</overlay>
+      <saturation>0.85</saturation>
+    </skyColorsNightEdge>
+    <skyColorsNightMid>
+      <sky>(0.28,0.36,0.44)</sky>
+      <shadow>(0.88,0.92,0.96)</shadow>
+      <overlay>(0.45,0.52,0.62)</overlay>
+      <saturation>0.85</saturation>
+    </skyColorsNightMid>
+  </WeatherDef>
+
+  <!-- Active Hoarfrost boss sun-blocking smoke & rapid temperature drop -->
+  <GameConditionDef>
+    <defName>MSSV_HoarfrostBlizzard</defName>
+    <label>hoarfrost veil</label>
+    <description>A living hoarfrost mechanoid is pumping sun-blocking cryo-smoke into the sky, unleashing a howling blizzard and rapidly plunging the map's temperature to lethal lows. Destroy the hoarfrost to end the freeze.</description>
+    <conditionClass>Fimbulwinter.GameCondition_HoarfrostBlizzard</conditionClass>
+    <canBePermanent>true</canBePermanent>
+    <allowUnderground>false</allowUnderground>
+    <natural>false</natural>
+    <startMessage>Cryo-smoke pours from the hoarfrost's stacks, blotting out the sun as temperatures plummet!</startMessage>
+    <endMessage>With the hoarfrost silenced, the freezing smoke veil begins to clear.</endMessage>
+    <letterDef>ThreatSmall</letterDef>
+  </GameConditionDef>
+
+  <!-- Unmaintained Infinite Cooler runaway ice storm -->
+  <GameConditionDef>
+    <defName>MSSV_CryoCoreIceStorm</defName>
+    <label>cryo-core ice storm</label>
+    <description>An unmaintained hoarfrost infinite cooler has lost containment and is venting runaway cryogenic energy into the atmosphere. A map-wide ice storm is raging and the temperature will continue dropping relentlessly until the cooler is maintained or dismantled.</description>
+    <conditionClass>Fimbulwinter.GameCondition_CryoCoreIceStorm</conditionClass>
+    <canBePermanent>true</canBePermanent>
+    <allowUnderground>false</allowUnderground>
+    <natural>false</natural>
+    <endMessage>The runaway cryo-cooler has been stabilized and the ice storm is subsiding.</endMessage>
+    <letterDef>ThreatBig</letterDef>
+  </GameConditionDef>
+
+</Defs>

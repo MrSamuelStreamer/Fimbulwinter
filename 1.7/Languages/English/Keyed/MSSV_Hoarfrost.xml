@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- Hoarfrost Boss -->
+  <MSSV_FakeHeatstrokeReason>Psychic heat-mirage wave from {0}.</MSSV_FakeHeatstrokeReason>
+  <MSSV_Mote_FakeHeatstroke>Phantom heatstroke!</MSSV_Mote_FakeHeatstroke>
+  <MSSV_Mote_BurningUp>So hot...!</MSSV_Mote_BurningUp>
+  <MSSV_CryoVialRuptured>{0} ruptured! Liquid nitrogen leak!</MSSV_CryoVialRuptured>
+  <MSSV_LiquidNitrogenInspect>Evaporates in {0}. Standing in it causes severe frostbite.</MSSV_LiquidNitrogenInspect>
+  <MSSV_HoarfrostTempDropTooltip>Current temperature offset: {0}</MSSV_HoarfrostTempDropTooltip>
+
+  <!-- Infinite Cooler & Ice Storm -->
+  <MSSV_CryoStormTempDropTooltip>Current temperature offset: {0} (continues dropping until cooler is maintained!)</MSSV_CryoStormTempDropTooltip>
+  <MSSV_LetterLabel_CryoCoolerRunaway>Cryo-cooler containment breach</MSSV_LetterLabel_CryoCoolerRunaway>
+  <MSSV_Letter_CryoCoolerRunaway>An unmaintained {0} has breached containment!\n\nRunaway cryogenic venting has triggered a map-wide ice storm that will continuously drop the temperature colder and colder until a colonist performs maintenance on the unit or dismantles it.</MSSV_Letter_CryoCoolerRunaway>
+  <MSSV_Mote_CryoMaintained>Cryo-seals stabilized</MSSV_Mote_CryoMaintained>
+  <MSSV_Msg_CryoCoolerStabilized>{0} stabilized the runaway hoarfrost cooler. The ice storm will soon pass.</MSSV_Msg_CryoCoolerStabilized>
+  <MSSV_Gizmo_RequestMaintenance>Maintain now</MSSV_Gizmo_RequestMaintenance>
+  <MSSV_Gizmo_RequestMaintenanceDesc>Mark this hoarfrost cooler for immediate maintenance to restore its cryo-containment seals early.</MSSV_Gizmo_RequestMaintenanceDesc>
+  <MSSV_Float_MaintainCryoCooler>Maintain hoarfrost cooler</MSSV_Float_MaintainCryoCooler>
+  <MSSV_CryoInspect_Runaway>CONTAINMENT BREACH: Generating runaway ice storm! Maintain immediately!</MSSV_CryoInspect_Runaway>
+  <MSSV_CryoInspect_Stability>Cryo-seal stability: {0} (breach in {1})</MSSV_CryoInspect_Stability>
+  <MSSV_CryoInspect_DueForMaintenance>Maintenance due soon.</MSSV_CryoInspect_DueForMaintenance>
+
+  <MSSV_Alert_CryoCoolerRunaway>Runaway cryo-cooler ice storm</MSSV_Alert_CryoCoolerRunaway>
+  <MSSV_Alert_CryoCoolerRunawayDesc>An unmaintained hoarfrost infinite cooler has breached containment and is causing a map-wide ice storm that continuously lowers the temperature.\n\nSend a colonist to maintain the cooler immediately!</MSSV_Alert_CryoCoolerRunawayDesc>
+  <MSSV_Alert_CryoCoolerMaintenance>Hoarfrost cooler needs maintenance</MSSV_Alert_CryoCoolerMaintenance>
+  <MSSV_Alert_CryoCoolerMaintenanceDesc>A hoarfrost infinite cooler's cryo-seals are running low. Have a colonist maintain it soon, or it will trigger a map-wide ice storm.</MSSV_Alert_CryoCoolerMaintenanceDesc>
+
+</LanguageData>

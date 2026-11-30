@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <BodyPartDef>
+    <defName>MSSV_CryoVial</defName>
+    <label>cryo-vial</label>
+    <hitPoints>6</hitPoints>
+    <permanentInjuryChanceFactor>0</permanentInjuryChanceFactor>
+    <skinCovered>false</skinCovered>
+    <solid>false</solid>
+    <alive>false</alive>
+    <bleedRate>0</bleedRate>
+    <frostbiteVulnerability>0</frostbiteVulnerability>
+  </BodyPartDef>
+
+  <BodyPartDef>
+    <defName>MSSV_HoverThruster</defName>
+    <label>hover thruster</label>
+    <hitPoints>36</hitPoints>
+    <permanentInjuryChanceFactor>0</permanentInjuryChanceFactor>
+    <skinCovered>false</skinCovered>
+    <solid>true</solid>
+    <alive>false</alive>
+    <bleedRate>0</bleedRate>
+    <tags>
+      <li>MovingLimbCore</li>
+    </tags>
+  </BodyPartDef>
+
+  <BodyPartDef>
+    <defName>MSSV_CryoStack</defName>
+    <label>cryo-exhaust stack</label>
+    <hitPoints>32</hitPoints>
+    <permanentInjuryChanceFactor>0</permanentInjuryChanceFactor>
+    <skinCovered>false</skinCovered>
+    <solid>true</solid>
+    <alive>false</alive>
+    <bleedRate>0</bleedRate>
+  </BodyPartDef>
+
+  <BodyPartDef>
+    <defName>MSSV_IcicleVent</defName>
+    <label>icicle vent</label>
+    <hitPoints>35</hitPoints>
+    <permanentInjuryChanceFactor>0</permanentInjuryChanceFactor>
+    <skinCovered>false</skinCovered>
+    <solid>true</solid>
+    <alive>false</alive>
+    <bleedRate>0</bleedRate>
+  </BodyPartDef>
+
+  <BodyDef>
+    <defName>MSSV_Hoarfrost</defName>
+    <label>hoarfrost</label>
+    <corePart>
+      <def>MechanicalThoraxCanManipulate</def>
+      <height>Middle</height>
+      <depth>Outside</depth>
+      <groups>
+        <li>Torso</li>
+      </groups>
+      <parts>
+        <!-- Head and optical sensor array (4 eyes, immune to blizzard accuracy penalties) -->
+        <li>
+          <def>MechanicalNeck</def>
+          <coverage>0.09</coverage>
+          <height>Top</height>
+          <parts>
+            <li>
+              <def>MechanicalHead</def>
+              <coverage>0.8</coverage>
+              <groups>
+                <li>HeadAttackTool</li>
+              </groups>
+              <parts>
+                <li>
+                  <def>ArtificialBrain</def>
+                  <coverage>0.1</coverage>
+                  <depth>Inside</depth>
+                </li>
+                <li>
+                  <def>SightSensor</def>
+                  <customLabel>upper-left optical sensor</customLabel>
+                  <coverage>0.14</coverage>
+                </li>
+                <li>
+                  <def>SightSensor</def>
+                  <customLabel>upper-right optical sensor</customLabel>
+                  <coverage>0.14</coverage>
+                </li>
+                <li>
+                  <def>SightSensor</def>
+                  <customLabel>central optical sensor</customLabel>
+                  <coverage>0.16</coverage>
+                </li>
+                <li>
+                  <def>SightSensor</def>
+                  <customLabel>lower optical sensor</customLabel>
+                  <coverage>0.14</coverage>
+                </li>
+                <li>
+                  <def>HearingSensor</def>
+                  <customLabel>left acoustic sensor</customLabel>
+                  <coverage>0.05</coverage>
+                </li>
+                <li>
+                  <def>HearingSensor</def>
+                  <customLabel>right acoustic sensor</customLabel>
+                  <coverage>0.05</coverage>
+                </li>
+              </parts>
+            </li>
+          </parts>
+        </li>
+
+        <!-- 6 External Side Cryo-Vials: shootable weak-point organs that deal bonus damage & leak liquid nitrogen when destroyed -->
+        <li>
+          <def>MSSV_CryoVial</def>
+          <customLabel>front-left cryo-vial</customLabel>
+          <coverage>0.065</coverage>
+          <height>Middle</height>
+          <depth>Outside</depth>
+        </li>
+        <li>
+          <def>MSSV_CryoVial</def>
+          <customLabel>mid-left cryo-vial</customLabel>
+          <coverage>0.065</coverage>
+          <height>Middle</height>
+          <depth>Outside</depth>
+        </li>
+        <li>
+          <def>MSSV_CryoVial</def>
+          <customLabel>rear-left cryo-vial</customLabel>
+          <coverage>0.065</coverage>
+          <height>Middle</height>
+          <depth>Outside</depth>
+        </li>
+        <li>
+          <def>MSSV_CryoVial</def>
+          <customLabel>front-right cryo-vial</customLabel>
+          <coverage>0.065</coverage>
+          <height>Middle</height>
+          <depth>Outside</depth>
+        </li>
+        <li>
+          <def>MSSV_CryoVial</def>
+          <customLabel>mid-right cryo-vial</customLabel>
+          <coverage>0.065</coverage>
+          <height>Middle</height>
+          <depth>Outside</depth>
+        </li>
+        <li>
+          <def>MSSV_CryoVial</def>
+          <customLabel>rear-right cryo-vial</customLabel>
+          <coverage>0.065</coverage>
+          <height>Middle</height>
+          <depth>Outside</depth>
+        </li>
+
+        <!-- Top smoke exhaust stacks -->
+        <li>
+          <def>MSSV_CryoStack</def>
+          <customLabel>left exhaust stack</customLabel>
+          <coverage>0.05</coverage>
+          <height>Top</height>
+          <depth>Outside</depth>
+        </li>
+        <li>
+          <def>MSSV_CryoStack</def>
+          <customLabel>right exhaust stack</customLabel>
+          <coverage>0.05</coverage>
+          <height>Top</height>
+          <depth>Outside</depth>
+        </li>
+
+        <!-- Front icicle vents -->
+        <li>
+          <def>MSSV_IcicleVent</def>
+          <customLabel>left icicle vent</customLabel>
+          <coverage>0.05</coverage>
+          <height>Middle</height>
+          <depth>Outside</depth>
+        </li>
+        <li>
+          <def>MSSV_IcicleVent</def>
+          <customLabel>right icicle vent</customLabel>
+          <coverage>0.05</coverage>
+          <height>Middle</height>
+          <depth>Outside</depth>
+        </li>
+
+        <!-- Hover thrusters -->
+        <li>
+          <def>MSSV_HoverThruster</def>
+          <customLabel>left hover thruster</customLabel>
+          <coverage>0.06</coverage>
+          <height>Bottom</height>
+          <depth>Outside</depth>
+        </li>
+        <li>
+          <def>MSSV_HoverThruster</def>
+          <customLabel>right hover thruster</customLabel>
+          <coverage>0.06</coverage>
+          <height>Bottom</height>
+          <depth>Outside</depth>
+        </li>
+
+        <!-- Internal core parts -->
+        <li>
+          <def>Reactor</def>
+          <coverage>0.05</coverage>
+          <depth>Inside</depth>
+        </li>
+        <li>
+          <def>FluidReprocessor</def>
+          <coverage>0.03</coverage>
+          <depth>Inside</depth>
+        </li>
+        <li>
+          <def>FluidReprocessor</def>
+          <coverage>0.03</coverage>
+          <depth>Inside</depth>
+        </li>
+        <li>
+          <def>BulbTurret</def>
+          <customLabel>cryo-orb projector</customLabel>
+          <coverage>0.03</coverage>
+          <groups>
+            <li>BulbTurret</li>
+          </groups>
+        </li>
+      </parts>
+    </corePart>
+  </BodyDef>
+
+</Defs>

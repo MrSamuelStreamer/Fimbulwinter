@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="BaseMechanoidWalker">
+    <defName>MSSV_Mech_Hoarfrost</defName>
+    <label>hoarfrost</label>
+    <description>Originally designed to help a planet suffering from debilitating heatwaves, this atmospheric terraformer was named "hoarfrost" for the initial joy it brought to the people as it covered the trees with a thin layer of beautiful ice — the last bit of joy it ever brought, as it continued to drop the temperature until no life could survive.\n\nIt has since attached itself to a wandering mechhive, ready to introduce other rimworlds to the beauty of the ice it produces. Its upper exhaust pipes spew sun-blocking cryo-smoke that plunges the map into a lethal blizzard, while its hovering chassis glides effortlessly over deep snow and its multi-eye sensor array ignores blizzard visibility loss. Its front vents launch volleys of razor icicles backed by freezing cryo-orbs, and anyone who closes into melee range risks a psychic heat-mirage wave that drives them to tear off their own clothes in the freezing wind.\n\nIts exposed side cryo-vials are volatile weak points: shattering them deals severe internal shock damage, but spills boiling liquid nitrogen across the ground.</description>
+    <modExtensions>
+      <li Class="Fimbulwinter.ModExtension_Hoarfrost">
+        <ignoreWeatherAccuracy>true</ignoreWeatherAccuracy>
+        <hoverIgnoreSnow>true</hoverIgnoreSnow>
+        <hoverBobAmplitude>0.075</hoverBobAmplitude>
+        <hoverBobSpeed>2.5</hoverBobSpeed>
+      </li>
+    </modExtensions>
+    <statBases>
+      <MoveSpeed>3.1</MoveSpeed>
+      <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.72</ArmorRating_Sharp>
+      <ArmorRating_Heat>2.0</ArmorRating_Heat>
+      <ComfyTemperatureMin>-273</ComfyTemperatureMin>
+      <ComfyTemperatureMax>200</ComfyTemperatureMax>
+      <EnergyShieldRechargeRate>0.28</EnergyShieldRechargeRate>
+      <EnergyShieldEnergyMax>1.6</EnergyShieldEnergyMax>
+      <EMPResistance>0.75</EMPResistance>
+      <PsychicSensitivity>0.5</PsychicSensitivity>
+      <MarketValue>1800</MarketValue>
+      <BandwidthCost>5</BandwidthCost>
+      <ControlTakingTime>30</ControlTakingTime>
+      <WastepacksPerRecharge MayRequire="Ludeon.RimWorld.Biotech">5</WastepacksPerRecharge>
+    </statBases>
+    <race>
+      <body>MSSV_Hoarfrost</body>
+      <baseBodySize>3.2</baseBodySize>
+      <baseHealthScale>5.0</baseHealthScale>
+      <mechWeightClass>UltraHeavy</mechWeightClass>
+      <makesFootprints>false</makesFootprints>
+      <soundAmbience>Pawn_Mech_Apocriton_Ambience</soundAmbience>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Mech_Apocriton_Wounded</soundWounded>
+          <soundAngry>Pawn_Mech_Apocriton_Call</soundAngry>
+          <soundDeath>Pawn_Mech_Apocriton_Death</soundDeath>
+          <soundCall>Pawn_Mech_Apocriton_Call</soundCall>
+        </li>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>100</minAge>
+          <soundWounded>Pawn_Mech_Apocriton_Wounded</soundWounded>
+          <soundAngry>Pawn_Mech_Apocriton_Call</soundAngry>
+          <soundDeath>Pawn_Mech_Apocriton_Death</soundDeath>
+          <soundCall>Pawn_Mech_Apocriton_Call</soundCall>
+        </li>
+      </lifeStageAges>
+      <detritusLeavings>
+        <li>
+          <def>ChunkMechanoidSlag</def>
+          <texOverrideIndex>15</texOverrideIndex>
+          <spawnChance>0.5</spawnChance>
+        </li>
+        <li>
+          <def>ChunkMechanoidSlag</def>
+          <texOverrideIndex>8</texOverrideIndex>
+          <spawnChance>0.5</spawnChance>
+        </li>
+      </detritusLeavings>
+    </race>
+    <!-- Intentionally weak in melee aside from its psychic heatstroke wave -->
+    <tools>
+      <li>
+        <label>chassis</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>5</power>
+        <cooldownTime>3.1</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+    <butcherProducts Inherit="False">
+      <Steel>40</Steel>
+      <Plasteel>15</Plasteel>
+    </butcherProducts>
+    <killedLeavingsPlayerHostile>
+      <MSSV_CryoCore>1</MSSV_CryoCore>
+    </killedLeavingsPlayerHostile>
+    <comps>
+      <li Class="Fimbulwinter.CompProperties_HoarfrostBoss">
+        <psychicTriggerRadius>5.5</psychicTriggerRadius>
+        <psychicEffectRadius>6.5</psychicEffectRadius>
+        <psychicWaveCooldownTicks>780</psychicWaveCooldownTicks>
+        <smokeIntervalTicks>26</smokeIntervalTicks>
+        <vialBonusDamage>55</vialBonusDamage>
+        <vialLeakRadius>2.6</vialLeakRadius>
+        <vialSplashFrostbite>14</vialSplashFrostbite>
+        <vialSplashHypothermia>0.18</vialSplashHypothermia>
+      </li>
+      <!-- Secondary built-in freezing cryo-orb launcher (no turret graphic overlay so custom sprite stays clean) -->
+      <li Class="CompProperties_TurretGun">
+        <turretDef>MSSV_Gun_CryoOrbLauncher</turretDef>
+        <autoAttack>true</autoAttack>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="BaseMechanoidKind">
+    <defName>MSSV_Mech_Hoarfrost_Kind</defName>
+    <label>hoarfrost</label>
+    <race>MSSV_Mech_Hoarfrost</race>
+    <combatPower>600</combatPower>
+    <isBoss>true</isBoss>
+    <allowInMechClusters>false</allowInMechClusters>
+    <skipResistant>true</skipResistant>
+    <aiAvoidCover>true</aiAvoidCover>
+    <maxPerGroup>1</maxPerGroup>
+    <minGenerationAge MayRequire="Ludeon.RimWorld.Biotech">200</minGenerationAge>
+    <controlGroupPortraitZoom>0.8</controlGroupPortraitZoom>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Pawns/Mechanoids/Hoarfrost/Hoarfrost</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>2.8</drawSize>
+          <shadowData>
+            <volume>(0.9, 0.8, 0.9)</volume>
+            <offset>(0, 0, -0.35)</offset>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Pawns/Mechanoids/Hoarfrost/HoarfrostAncient</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>2.8</drawSize>
+          <shadowData>
+            <volume>(0.9, 0.8, 0.9)</volume>
+            <offset>(0, 0, -0.35)</offset>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+    <weaponMoney>9999~9999</weaponMoney>
+    <weaponTags>
+      <li>MSSV_HoarfrostIcicleVents</li>
+    </weaponTags>
+    <abilities>
+      <li>MSSV_PsychicHeatstrokeWave</li>
+    </abilities>
+  </PawnKindDef>
+
+</Defs>

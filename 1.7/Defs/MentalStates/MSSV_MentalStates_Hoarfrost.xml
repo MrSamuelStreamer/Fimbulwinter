@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <MentalStateDef ParentName="BaseMentalState">
+    <defName>MSSV_FakeHeatstroke</defName>
+    <label>fake heatstroke</label>
+    <stateClass>Fimbulwinter.MentalState_FakeHeatstroke</stateClass>
+    <category>Misc</category>
+    <blockNormalThoughts>true</blockNormalThoughts>
+    <stopsJobs>true</stopsJobs>
+    <inCaravanCanDo>false</inCaravanCanDo>
+    <minTicksBeforeRecovery>900</minTicksBeforeRecovery>
+    <maxTicksBeforeRecovery>3500</maxTicksBeforeRecovery>
+    <recoveryMtbDays>0.03</recoveryMtbDays>
+    <recoverFromSleep>true</recoverFromSleep>
+    <nameColor>(1.0, 0.45, 0.18)</nameColor>
+    <baseInspectLine>Mental state: Phantom heatstroke (stripping clothes)</baseInspectLine>
+    <beginLetterLabel>Phantom heatstroke</beginLetterLabel>
+    <beginLetter>{0} has been hit by a psychic heat-mirage wave and is convinced [PAWN_pronoun] is dying of lethal heatstroke!\n\n[PAWN_pronoun] is frantically tearing off [PAWN_possessive] clothes to cool down, leaving [PAWN_objective] dangerously exposed to the freezing blizzard.</beginLetter>
+    <beginLetterDef>ThreatSmall</beginLetterDef>
+    <recoveryMessage>{0}'s phantom heatstroke delusion has faded.</recoveryMessage>
+  </MentalStateDef>
+
+  <JobDef>
+    <defName>MSSV_Job_StripFakeHeatstroke</defName>
+    <driverClass>Fimbulwinter.JobDriver_StripFakeHeatstroke</driverClass>
+    <reportString>frantically tearing off TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+</Defs>

@@ -1,0 +1,31 @@
+# .NET / C# build outputs
+**/bin/
+**/obj/
+packages/
+dist/
+
+# Debug symbols & runtime metadata (keep 1.7/Assemblies/*.dll tracked)
+*.pdb
+*.mdb
+*.deps.json
+*.runtimeconfig.json
+
+# Visual Studio / Rider / VS Code / Editor files
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+*.swp
+*.swo
+*~
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Boss Loot Item: Hoarfrost Cryo-Core -->
+  <ThingDef ParentName="MechResourceBase">
+    <defName>MSSV_CryoCore</defName>
+    <label>hoarfrost cryo-core</label>
+    <description>A stabilized endothermic mechanoid core salvaged from a defeated hoarfrost boss. It continuously absorbs heat from its surroundings without requiring any electrical power, allowing colonists to construct a self-powered infinite cooler.\n\nHandle with care: if installed into a cooler and left unmaintained, its containment seals will fail and trigger a runaway map-wide ice storm.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/MSSV_CryoCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <MarketValue>1800</MarketValue>
+      <Mass>2.5</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- Bossgroup Summoner Building (Biotech): Cryo-Band Transponder -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>MSSV_CryoBandTransponder</defName>
+    <label>cryo-band transponder</label>
+    <description>A specialized mech-band signaling array tuned to the atmospheric telemetry frequencies of a hoarfrost terraforming boss. When activated by a mechanitor, it broadcasts a distress heatwave signature that lures a hoarfrost commander and its escorts to attack. Defeating it yields a hoarfrost cryo-core. The signal surge destroys the transponder on use.</description>
+    <graphicData>
+      <texPath>Things/Building/MSSV_CryoBandTransponder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2, 2.2)</drawSize>
+      <shadowData>
+        <volume>(1.4, 0.75, 1.4)</volume>
+      </shadowData>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.35</fillPercent>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+    </building>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2470</uiOrder>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>8000</WorkToBuild>
+      <Mass>25</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <size>(2,2)</size>
+    <costList>
+      <Steel>75</Steel>
+      <Plasteel>25</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <killedLeavings>
+      <ChunkSlagSteel>5</ChunkSlagSteel>
+    </killedLeavings>
+    <researchPrerequisites>
+      <li>HighMechtech</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>TriggerObject</useJob>
+        <useLabel>Summon hoarfrost threat</useLabel>
+        <useDuration>900</useDuration>
+        <floatMenuFactionIcon>Mechanoid</floatMenuFactionIcon>
+      </li>
+      <li Class="CompProperties_Useable_CallBossgroup">
+        <bossgroupDef>MSSV_Bossgroup_Hoarfrost</bossgroupDef>
+        <effecterDef>MechbandDishUsed</effecterDef>
+        <prepareEffecterDef>MechBandDishPrepared</prepareEffecterDef>
+        <unlockedLetterLabelKey>LetterLabelBossgroupCallerUnlocked</unlockedLetterLabelKey>
+        <unlockedLetterTextKey>LetterBossgroupCallerUnlocked</unlockedLetterTextKey>
+        <delayTicks>120</delayTicks>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf">
+        <delayTicks>120</delayTicks>
+        <spawnKilledLeavings>true</spawnKilledLeavings>
+        <effecterDef>MechbandBuildingDestroyed</effecterDef>
+      </li>
+    </comps>
+    <tickerType>Normal</tickerType>
+    <filthLeaving>Filth_MachineBits</filthLeaving>
+  </ThingDef>
+
+  <!-- Buildable Loot Structure: Unpowered Infinite Cooler -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>MSSV_InfiniteCooler</defName>
+    <label>hoarfrost infinite cooler</label>
+    <description>An unpowered mechanoid cooling unit built around a salvaged hoarfrost cryo-core. It chills an entire room to deep-freeze temperatures indefinitely with zero electricity and no exhaust vent.\n\nWarning: Its cryo-containment seals must be maintained regularly by a colonist. If neglected, the core breaches containment and unleashes a map-wide ice storm that continuously drops the temperature until stabilized.</description>
+    <thingClass>Fimbulwinter.Building_InfiniteCooler</thingClass>
+    <graphicData>
+      <texPath>Things/Building/MSSV_InfiniteCooler</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3, 1.3)</drawSize>
+      <shadowData>
+        <volume>(0.75, 0.65, 0.75)</volume>
+      </shadowData>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <castEdgeShadows>false</castEdgeShadows>
+    <designationCategory>Temperature</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsTemperature</li>
+    </thingCategories>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>4500</WorkToBuild>
+      <Mass>30</Mass>
+      <Flammability>0</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <MSSV_CryoCore>1</MSSV_CryoCore>
+      <Steel>100</Steel>
+      <Plasteel>40</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <tickerType>Rare</tickerType>
+    <repairEffect>Repair</repairEffect>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <filthLeaving>Filth_MachineBits</filthLeaving>
+    <comps>
+      <li Class="CompProperties_TempControl">
+        <energyPerSecond>-200</energyPerSecond>
+        <defaultTargetTemperature>-18</defaultTargetTemperature>
+      </li>
+      <li Class="Fimbulwinter.CompProperties_CryoMaintenance">
+        <!-- 3 in-game days between maintenance cycles; auto-maintains in final 18 hours -->
+        <ticksBetweenMaintenance>180000</ticksBetweenMaintenance>
+        <autoMaintainThreshold>0.25</autoMaintainThreshold>
+        <maintainWorkTicks>360</maintainWorkTicks>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Maintenance WorkGiver & Job for Infinite Cooler -->
+  <WorkGiverDef>
+    <defName>MSSV_MaintainCryoCooler</defName>
+    <label>maintain hoarfrost cooler</label>
+    <giverClass>Fimbulwinter.WorkGiver_MaintainCryoCooler</giverClass>
+    <workType>Construction</workType>
+    <priorityInType>85</priorityInType>
+    <verb>maintain</verb>
+    <gerund>maintaining</gerund>
+    <canBeDoneByMechs>true</canBeDoneByMechs>
+    <nonColonistsCanDo>true</nonColonistsCanDo>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <JobDef>
+    <defName>MSSV_Job_MaintainCryoCooler</defName>
+    <driverClass>Fimbulwinter.JobDriver_MaintainCryoCooler</driverClass>
+    <reportString>maintaining TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+</Defs>

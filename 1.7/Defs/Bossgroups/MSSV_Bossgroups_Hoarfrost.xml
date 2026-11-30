@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <BossDef>
+    <defName>MSSV_Boss_Hoarfrost</defName>
+    <kindDef>MSSV_Mech_Hoarfrost_Kind</kindDef>
+    <appearAfterTicks>21600000</appearAfterTicks>
+  </BossDef>
+
+  <BossgroupDef ParentName="BaseBossgroup">
+    <defName>MSSV_Bossgroup_Hoarfrost</defName>
+    <boss>MSSV_Boss_Hoarfrost</boss>
+    <leaderDescription>The {LEADERKIND_label} is an ancient cryo-terraforming mechanoid boss that spews sun-blocking smoke to plunge the map into a lethal blizzard. It hovers effortlessly above the snow, fires barrages of razor icicles and freezing cryo-orbs unaffected by blizzard visibility, and releases a psychic heat-mirage wave at close range that drives victims to strip off their clothes in the freezing wind. Shattering its exposed side cryo-vials deals bonus damage but leaks hazardous liquid nitrogen.</leaderDescription>
+    <quest>Bossgroup</quest>
+    <repeatWaveStartIndex>2</repeatWaveStartIndex>
+    <rewardDef>MSSV_CryoCore</rewardDef>
+    <waves>
+      <li>
+        <bossCount>1</bossCount>
+        <escorts>
+          <Mech_Militor>6</Mech_Militor>
+          <Mech_Scyther>4</Mech_Scyther>
+          <Mech_Lancer>3</Mech_Lancer>
+        </escorts>
+        <bossApparel>
+          <li>
+            <thing>Apparel_HeavyShield</thing>
+          </li>
+        </bossApparel>
+      </li>
+      <li>
+        <bossCount>1</bossCount>
+        <escorts>
+          <Mech_Militor>8</Mech_Militor>
+          <Mech_Scyther>4</Mech_Scyther>
+          <Mech_Pikeman>4</Mech_Pikeman>
+          <Mech_CentipedeBlaster>1</Mech_CentipedeBlaster>
+        </escorts>
+        <bossApparel>
+          <li>
+            <thing>Apparel_HeavyShield</thing>
+          </li>
+        </bossApparel>
+      </li>
+      <li>
+        <bossCount>1</bossCount>
+        <escorts>
+          <Mech_Militor>10</Mech_Militor>
+          <Mech_Lancer>6</Mech_Lancer>
+          <Mech_CentipedeBlaster>2</Mech_CentipedeBlaster>
+          <Mech_Centurion>1</Mech_Centurion>
+        </escorts>
+        <bossApparel>
+          <li>
+            <thing>Apparel_HeavyShield</thing>
+          </li>
+        </bossApparel>
+      </li>
+      <li>
+        <bossCount>1</bossCount>
+        <escorts>
+          <Mech_Militor>10</Mech_Militor>
+          <Mech_Scyther>6</Mech_Scyther>
+          <Mech_Tunneler>2</Mech_Tunneler>
+          <Mech_CentipedeBlaster>3</Mech_CentipedeBlaster>
+          <Mech_Centurion>1</Mech_Centurion>
+        </escorts>
+        <bossApparel>
+          <li>
+            <thing>Apparel_HeavyShield</thing>
+          </li>
+        </bossApparel>
+      </li>
+      <li>
+        <bossCount>1</bossCount>
+        <escorts>
+          <Mech_Militor>12</Mech_Militor>
+          <Mech_Lancer>8</Mech_Lancer>
+          <Mech_CentipedeBlaster>4</Mech_CentipedeBlaster>
+          <Mech_Diabolus>1</Mech_Diabolus>
+          <Mech_Centurion>1</Mech_Centurion>
+        </escorts>
+        <bossApparel>
+          <li>
+            <thing>Apparel_HeavyShield</thing>
+          </li>
+        </bossApparel>
+      </li>
+    </waves>
+  </BossgroupDef>
+
+</Defs>
