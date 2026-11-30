@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 
@@ -21,8 +23,33 @@ namespace Fimbulwinter.Ragnarok
         public int originTicks = -1;
         public int lastAppliedCycle;
 
+        /// <summary>
+        /// Cyclical player colonists who died this run, by ThingID (value: name). Recorded at
+        /// the moment of death, because a cremated body can vanish from the world entirely.
+        /// </summary>
+        private Dictionary<string, string> deadCyclic = new Dictionary<string, string>();
+
         public GameComponent_Ragnarok(Game game)
         {
+        }
+
+        public void RecordCyclicDeath(Pawn pawn) =>
+            deadCyclic[pawn.ThingID] = pawn.Name?.ToStringFull ?? pawn.LabelShort;
+
+        /// <summary>
+        /// The recorded deaths that still stand: not resurrected since, and not being carried
+        /// over (a carried pawn is alive by definition).
+        /// </summary>
+        public List<CarryOverPawn> DeadCyclicStillDead(List<CarryOverPawn> carried)
+        {
+            HashSet<string> alive = new HashSet<string>(
+                PawnsFinder.AllMapsWorldAndTemporary_Alive.Select(p => p.ThingID));
+            HashSet<string> carriedIds = new HashSet<string>(carried.Select(c => c.thingId));
+
+            return deadCyclic
+                .Where(kv => !alive.Contains(kv.Key) && !carriedIds.Contains(kv.Key))
+                .Select(kv => new CarryOverPawn { thingId = kv.Key, name = kv.Value })
+                .ToList();
         }
 
         public static GameComponent_Ragnarok Instance => Current.Game?.GetComponent<GameComponent_Ragnarok>();
@@ -41,6 +68,7 @@ namespace Fimbulwinter.Ragnarok
             originId = Guid.NewGuid().ToString("N");
             originTicks = Find.TickManager.TicksGame;
             lastAppliedCycle = 0;
+            deadCyclic.Clear();
             Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
             Messages.Message("MSSV_Ragnarok_OriginMarked".Translate(), MessageTypeDefOf.PositiveEvent, false);
         }
@@ -57,6 +85,9 @@ namespace Fimbulwinter.Ragnarok
             Scribe_Values.Look(ref originId, "originId");
             Scribe_Values.Look(ref originTicks, "originTicks", -1);
             Scribe_Values.Look(ref lastAppliedCycle, "lastAppliedCycle", 0);
+            Scribe_Collections.Look(ref deadCyclic, "deadCyclic", LookMode.Value, LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && deadCyclic == null)
+                deadCyclic = new Dictionary<string, string>();
         }
     }
 }

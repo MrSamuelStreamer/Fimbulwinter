@@ -46,8 +46,31 @@ namespace Fimbulwinter.Ragnarok
             if (arriving.Count > 0)
                 DropPodUtility.DropThingsNear(DropCellFinder.TradeDropSpot(map), map, arriving, forbid: false);
 
+            List<string> lost = KillTheDead(manifest.dead);
+
             comp.lastAppliedCycle = manifest.cycle;
-            SendLetter(manifest.cycle, remembered, arriving.Concat(landed).ToList(), failed);
+            SendLetter(manifest.cycle, remembered, arriving.Concat(landed).ToList(), lost, failed);
+        }
+
+        /// <summary>
+        /// A Cyclical colonist who died stays dead: their origin copy dies too, leaving a body.
+        /// Matched by ThingID only, never by name, so the wrong pawn is never killed.
+        /// </summary>
+        private static List<string> KillTheDead(List<CarryOverPawn> dead)
+        {
+            List<string> lost = new List<string>();
+            if (dead.NullOrEmpty()) return lost;
+
+            Dictionary<string, Pawn> alive = PawnsFinder.AllMapsWorldAndTemporary_Alive
+                .GroupBy(p => p.ThingID)
+                .ToDictionary(g => g.Key, g => g.First());
+            foreach (CarryOverPawn entry in dead)
+            {
+                if (!alive.TryGetValue(entry.thingId, out Pawn pawn)) continue;
+                pawn.Kill(null);
+                lost.Add(entry.name);
+            }
+            return lost;
         }
 
         /// <summary>Vehicles are too big for drop pods: the compat assembly spawns them directly.</summary>
@@ -147,13 +170,16 @@ namespace Fimbulwinter.Ragnarok
                                                      && p.Name?.ToStringFull == entry.name);
         }
 
-        private static void SendLetter(int cycle, List<string> remembered, List<Thing> arriving, List<string> failed)
+        private static void SendLetter(int cycle, List<string> remembered, List<Thing> arriving,
+            List<string> lost, List<string> failed)
         {
             string none = "MSSV_Ragnarok_NoneSaved".Translate();
             string rememberedText = remembered.Count > 0 ? remembered.ToCommaList() : none;
             string arrivingText = arriving.Count > 0 ? arriving.Select(t => t.LabelShort).ToCommaList() : none;
 
             string text = "MSSV_Ragnarok_LetterText".Translate(rememberedText, arrivingText);
+            if (lost.Count > 0)
+                text += "MSSV_Ragnarok_LetterLost".Translate(lost.ToCommaList());
             if (failed.Count > 0)
                 text += "MSSV_Ragnarok_LetterFailed".Translate(failed.ToCommaList());
 

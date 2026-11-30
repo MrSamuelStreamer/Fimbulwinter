@@ -31,6 +31,8 @@ namespace Fimbulwinter.Ragnarok
                 "MSSV_Ragnarok_EnabledTip".Translate());
             list.CheckboxLabeled("MSSV_Ragnarok_StripGear".Translate(), ref Settings.stripGear,
                 "MSSV_Ragnarok_StripGearTip".Translate());
+            list.CheckboxLabeled("MSSV_Ragnarok_GrantCyclic".Translate(), ref Settings.grantCyclicToExtra,
+                "MSSV_Ragnarok_GrantCyclicTip".Translate());
             list.Gap();
 
             string current = Settings.UsesBundledOrigin
