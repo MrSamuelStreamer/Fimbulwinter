@@ -25,6 +25,7 @@ namespace Fimbulwinter
         public static SoundDef PsychicPulseGlobal;
         public static FleckDef PsycastAreaEffect;
         public static TraitDef MSSV_Cyclic;
+        public static ThoughtDef MSSV_RemembersRagnarok;
 
         static MSSVDefOf()
         {

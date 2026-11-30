@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Given to every pawn carried into a new Ragnarök cycle. Tune text and numbers freely. -->
+  <ThoughtDef>
+    <defName>MSSV_RemembersRagnarok</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>remembers Ragnarök</label>
+        <description>I remember the world ending. The cold, the white light, the silence. And then I woke here, at the beginning, again.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

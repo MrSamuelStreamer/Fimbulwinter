@@ -83,14 +83,34 @@ namespace Fimbulwinter.Ragnarok
             Pawn existing = FindPawn(entry);
             if (existing != null)
             {
-                if (Portability.ApplyTo(existing, def)) remembered.Add(existing.LabelShort);
-                else failed.Add(entry.name);
+                if (Portability.ApplyTo(existing, def))
+                {
+                    remembered.Add(existing.LabelShort);
+                    GiveRagnarokMemory(existing);
+                }
+                else
+                {
+                    failed.Add(entry.name);
+                }
                 return;
             }
 
             Pawn created = Portability.Create(def, Faction.OfPlayer);
-            if (created != null) arriving.Add(created);
-            else failed.Add(entry.name);
+            if (created != null)
+            {
+                arriving.Add(created);
+                GiveRagnarokMemory(created);
+            }
+            else
+            {
+                failed.Add(entry.name);
+            }
+        }
+
+        /// <summary>Added after the snapshot's own memories, which ApplyTo restores first.</summary>
+        private static void GiveRagnarokMemory(Pawn pawn)
+        {
+            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(MSSVDefOf.MSSV_RemembersRagnarok);
         }
 
         /// <summary>
