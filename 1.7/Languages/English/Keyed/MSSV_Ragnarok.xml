@@ -15,7 +15,16 @@
   <MSSV_Ragnarok_CarryOverCleared>Ragnarök carry-over cleared.</MSSV_Ragnarok_CarryOverCleared>
   <MSSV_Ragnarok_OriginMarked>This game is now the Ragnarök origin. The game is paused: save it now, under the origin save name.</MSSV_Ragnarok_OriginMarked>
   <MSSV_Ragnarok_NotOrigin>This game is not marked as a Ragnarök origin, or the loop is off in mod settings.</MSSV_Ragnarok_NotOrigin>
-  <MSSV_Ragnarok_Impact>The planetkiller has struck {0}. The world ends.\n\nThe cycle turns. These souls will wake again at the beginning:\n{1}</MSSV_Ragnarok_Impact>
+  <MSSV_Ragnarok_Impact>The planetkiller has struck {0}. The world ends.\n\nThe cycle turns. These souls will wake again at the beginning:\n{1}\n\nAlso carried over: {2}</MSSV_Ragnarok_Impact>
+  <MSSV_Ragnarok_Nothing>nothing</MSSV_Ragnarok_Nothing>
+  <MSSV_Ragnarok_SelectTitle>Ragnarök: choose one thing to carry over</MSSV_Ragnarok_SelectTitle>
+  <MSSV_Ragnarok_SelectRemembered>These souls are remembered automatically: {0}\n\nYou may also carry ONE colonist, item or building into the next cycle.</MSSV_Ragnarok_SelectRemembered>
+  <MSSV_Ragnarok_TabColonist>Colonist</MSSV_Ragnarok_TabColonist>
+  <MSSV_Ragnarok_TabItem>Item</MSSV_Ragnarok_TabItem>
+  <MSSV_Ragnarok_TabBuilding>Building</MSSV_Ragnarok_TabBuilding>
+  <MSSV_Ragnarok_NoCandidates>Nothing here can be carried over.</MSSV_Ragnarok_NoCandidates>
+  <MSSV_Ragnarok_BringNothing>Bring nothing extra</MSSV_Ragnarok_BringNothing>
+  <MSSV_Ragnarok_Confirm>Carry over</MSSV_Ragnarok_Confirm>
   <MSSV_Ragnarok_NoneSaved>nobody</MSSV_Ragnarok_NoneSaved>
   <MSSV_Ragnarok_SomeFailed>\n\nCould not save: {0}. See the log.</MSSV_Ragnarok_SomeFailed>
   <MSSV_Ragnarok_Continue>Continue</MSSV_Ragnarok_Continue>

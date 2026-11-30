@@ -24,6 +24,7 @@ namespace Fimbulwinter.Ragnarok
         public string originId;
         public string createdUtc;
         public List<CarryOverPawn> pawns = new List<CarryOverPawn>();
+        public CarryOverExtra extra;
     }
 
     /// <summary>
@@ -69,7 +70,8 @@ namespace Fimbulwinter.Ragnarok
                 manifest.pawns.Select(p => new XElement("pawn",
                     new XAttribute("thingId", p.thingId),
                     new XAttribute("name", p.name),
-                    new XAttribute("file", p.file))));
+                    new XAttribute("file", p.file))),
+                manifest.extra?.ToXml());
 
             Directory.CreateDirectory(Folder);
             string path = PathFor(ManifestFile);
@@ -106,6 +108,7 @@ namespace Fimbulwinter.Ragnarok
                         name = (string)e.Attribute("name"),
                         file = (string)e.Attribute("file"),
                     }).ToList(),
+                    extra = CarryOverExtra.FromXml(root.Element("extra")),
                 };
             }
             catch (Exception ex)

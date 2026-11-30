@@ -33,6 +33,13 @@ namespace Fimbulwinter.Ragnarok
             foreach (CarryOverPawn entry in manifest.pawns)
                 ApplyPawn(entry, remembered, arriving, failed);
 
+            if (manifest.extra != null)
+            {
+                List<Thing> things = manifest.extra.Restore();
+                if (things.Count > 0) arriving.AddRange(things);
+                else failed.Add(manifest.extra.label);
+            }
+
             if (arriving.Count > 0)
                 DropPodUtility.DropThingsNear(DropCellFinder.TradeDropSpot(map), map, arriving, forbid: false);
 

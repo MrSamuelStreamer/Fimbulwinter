@@ -27,11 +27,21 @@ namespace Fimbulwinter.Ragnarok
             Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
             ScreenFader.SetColor(Color.clear);
 
-            int cycle = comp.lastAppliedCycle + 1;
             List<Pawn> cyclic = FindCyclicPawns();
-            List<string> failed = WriteCarryOver(comp, cycle, cyclic, out List<string> saved);
+            Find.WindowStack.Add(new Dialog_RagnarokSelection(cyclic, extra => Finish(comp, cyclic, extra)));
+        }
 
-            ShowImpactDialog(saved, failed);
+        /// <summary>After the pick: an extra colonist travels as a pawn entry, anything else as an extra.</summary>
+        private static void Finish(GameComponent_Ragnarok comp, List<Pawn> cyclic, Thing extra)
+        {
+            List<Pawn> pawns = new List<Pawn>(cyclic);
+            CarryOverExtra thingExtra = null;
+            if (extra is Pawn extraPawn) pawns.Add(extraPawn);
+            else if (extra != null) thingExtra = CarryOverExtra.FromThing(extra);
+
+            int cycle = comp.lastAppliedCycle + 1;
+            List<string> failed = WriteCarryOver(comp, cycle, pawns, thingExtra, out List<string> saved);
+            ShowImpactDialog(saved, thingExtra?.label, failed);
         }
 
         public static List<Pawn> FindCyclicPawns() =>
@@ -41,7 +51,7 @@ namespace Fimbulwinter.Ragnarok
 
         /// <summary>Writes this cycle's carry-over. Returns the names that failed to export.</summary>
         private static List<string> WriteCarryOver(GameComponent_Ragnarok comp, int cycle,
-            List<Pawn> pawns, out List<string> saved)
+            List<Pawn> pawns, CarryOverExtra extra, out List<string> saved)
         {
             saved = new List<string>();
             List<string> failed = new List<string>();
@@ -52,6 +62,7 @@ namespace Fimbulwinter.Ragnarok
                 cycle = cycle,
                 originId = comp.originId,
                 createdUtc = DateTime.UtcNow.ToString("o"),
+                extra = extra,
             };
 
             foreach (Pawn pawn in pawns)
@@ -84,12 +95,13 @@ namespace Fimbulwinter.Ragnarok
             return failed;
         }
 
-        private static void ShowImpactDialog(List<string> saved, List<string> failed)
+        private static void ShowImpactDialog(List<string> saved, string extraLabel, List<string> failed)
         {
             string savedText = saved.Count > 0
                 ? saved.ToLineList("  - ")
                 : "MSSV_Ragnarok_NoneSaved".Translate().ToString();
-            string text = "MSSV_Ragnarok_Impact".Translate(Find.World.info.name, savedText);
+            string extraText = extraLabel ?? "MSSV_Ragnarok_Nothing".Translate().ToString();
+            string text = "MSSV_Ragnarok_Impact".Translate(Find.World.info.name, savedText, extraText);
             if (failed.Count > 0)
                 text += "MSSV_Ragnarok_SomeFailed".Translate(failed.ToCommaList());
 
