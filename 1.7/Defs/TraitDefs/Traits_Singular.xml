@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <TraitDef>
+    <defName>MSSV_Cyclic</defName>
+    <degreeDatas>
+      <li>
+        <label>Cyclical</label>
+        <description>{PAWN_nameDef} has been affected by some sort of space-time anomaly, and will reset yearly, if still alive. </description>
+        <statOffsets>
+          <GlobalLearningFactor>0.75</GlobalLearningFactor>
+        </statOffsets>
+        <statFactors>
+          <CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">0.1</CertaintyLossFactor>
+          <ResearchSpeed>1.25</ResearchSpeed>
+        </statFactors>
+        <possessions>
+          <Schematic />
+        </possessions>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+</Defs>

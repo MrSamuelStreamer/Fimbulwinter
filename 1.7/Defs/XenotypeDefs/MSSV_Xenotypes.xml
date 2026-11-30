@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <XenotypeDef>
+    <defName>MSSV_Wanderer</defName>
+    <label>Wanderer</label>
+    <description>Wanderer is a unique xenotype created by freak accident in an Imperial cryolab. Wanderer's have immense wit, but also gain the ability to empower themselves by manipulating others, gaining some of their skills are a permanent boon in the process.</description>
+    <descriptionShort>Wanderer's are powerful intellectual characters with access to unique soul powers.</descriptionShort>
+    <iconPath>UI/Icons/Xenotypes/Other</iconPath>
+    <inheritable>true</inheritable>
+    <genes>
+      <li>Ageless</li>
+      <li MayRequire="redmattis.bigsmall.core">BS_JotunArchiteMetabolism</li>
+      <li>DiseaseFree</li>
+      <li MayRequire="redmattis.bigsmall.core">BS_GainSoulOnRecruit</li>
+      <li MayRequire="redmattis.bigsmall.core">BS_SoulPowerGreat</li>
+      <li MayRequire="redmattis.bigsmall.core">BS_Very_Passioned_Learning_Gene</li>
+      <li MayRequire="redmattis.bigsmall.core">BS_AnomalousPsychicPower</li>
+      <li MayRequire="redmattis.bigsmall.core">BS_AnomalousForm</li>
+      <li MayRequire="redmattis.bigsmall.core">BS_HealingWithSoul</li>
+      <li>MaxTemp_SmallDecrease</li>
+      <li>FireWeakness</li>
+      <li>Sterile</li>
+      <li>Hair_Gray</li>
+      <li>AptitudeStrong_Social</li>
+      <li>AptitudeRemarkable_Intellectual</li>
+      <li MayRequire="danzen.vpe.biotechintegration">Gene_Archon</li>
+    </genes>
+  </XenotypeDef>
+  <XenotypeDef>
+    <defName>MSSV_Valkyrie</defName>
+    <label>Valkyrie</label>
+    <description>Valkyrie are a xenotype of elite warriors often used as guardians of Imperial royalty on ice worlds. They have incredibly melee prowess and specialised psycasting abilities, but have a weakness to fire that is easily exploited on regular planets.</description>
+    <descriptionShort>Valkyrie are strong melee fighters with a weakness to fire.</descriptionShort>
+    <iconPath>Xenotypes/BS_Malakim</iconPath>
+    <inheritable>true</inheritable>
+    <genes>
+      <li>Ageless</li>
+      <li>DiseaseFree</li>
+      <li MayRequire="redmattis.bigsmall.core">BS_Glamour</li>
+      <li>PsychicAbility_Extreme</li>
+      <li>MaxTemp_SmallDecrease</li>
+      <li>FireWeakness</li>
+      <li>FireTerror</li>
+      <li>Aggression_Aggressive</li>
+      <li>MeleeDamage_Strong</li>
+      <li>KillThirst</li>
+      <li MayRequire="redmattis.betterprerequisites">Body_FemaleOnly</li>
+      <li>Sterile</li>
+      <li MayRequire="redmattis.bigsmall.core">BS_Xenolocked</li>
+      <li MayRequire="redmattis.bigsmall.core">BS_MenacingAngelwings</li>
+      <li MayRequire="vanillaracesexpanded.lycanthrope">VRE_ImprovedDodge</li>
+      <li>AptitudeRemarkable_Melee</li>
+      <li MayRequire="theo.evenmorepsygenes">Gene_Lightseeker</li>
+    </genes>
+  </XenotypeDef>
+  <XenotypeDef>
+    <defName>MSSV_Runeweaver</defName>
+    <label>Runeweaver</label>
+    <description>An evolution of the Genie xenotype, engineered for more survivability and engineering utility, at the cost of reduced intellectual capabilities, Runeweavers are powerful at all manner of dexterous physical work, and have increased psy capabilities.</description>
+    <descriptionShort>Runeweaver are powerful crafters and builders, but inherit some of their genie progenitor's weaknesses.</descriptionShort>
+    <iconPath>UI/Icons/Xenotypes/Custom/Genie_4</iconPath>
+    <inheritable>true</inheritable>
+    <genes>
+      <li>Ageless</li>
+      <li MayRequire="redmattis.bigsmall.core">BS_JotunArchiteMetabolism</li>
+      <li>DiseaseFree</li>
+      <li MayRequire="redmattis.bigsmall.core">BS_Very_Passioned_Learning_Gene</li>
+      <li>PsychicAbility_Extreme</li>
+      <li>Aggression_DeadCalm</li>
+      <li>Pain_Extra</li>
+      <li>Sterile</li>
+      <li>ElongatedFingers</li>
+      <li>AptitudeRemarkable_Construction</li>
+      <li>AptitudePoor_Plants</li>
+      <li>AptitudePoor_Animals</li>
+      <li>AptitudeRemarkable_Crafting</li>
+      <li MayRequire="danzen.vpe.biotechintegration">Gene_Technomancer</li>
+      <li MayRequire="robinmakesmods.vpe.biotechintegration.mostpsygenes">Gene_Runesmith</li>
+    </genes>
+  </XenotypeDef>
+</Defs>
