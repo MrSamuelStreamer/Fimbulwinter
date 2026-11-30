@@ -33,7 +33,10 @@ namespace Fimbulwinter.Ragnarok
             foreach (CarryOverPawn entry in manifest.pawns)
                 ApplyPawn(entry, remembered, arriving, failed);
 
-            if (manifest.extra != null)
+            List<Thing> landed = new List<Thing>();
+            if (manifest.extra?.kind == CarryOverExtraKind.Vehicle)
+                RestoreVehicle(manifest.extra, map, landed, failed);
+            else if (manifest.extra != null)
             {
                 List<Thing> things = manifest.extra.Restore();
                 if (things.Count > 0) arriving.AddRange(things);
@@ -44,7 +47,22 @@ namespace Fimbulwinter.Ragnarok
                 DropPodUtility.DropThingsNear(DropCellFinder.TradeDropSpot(map), map, arriving, forbid: false);
 
             comp.lastAppliedCycle = manifest.cycle;
-            SendLetter(manifest.cycle, remembered, arriving, failed);
+            SendLetter(manifest.cycle, remembered, arriving.Concat(landed).ToList(), failed);
+        }
+
+        /// <summary>Vehicles are too big for drop pods: the compat assembly spawns them directly.</summary>
+        private static void RestoreVehicle(CarryOverExtra extra, Map map, List<Thing> landed, List<string> failed)
+        {
+            if (!RagnarokVehicleHooks.Available || extra.payload == null)
+            {
+                Log.Warning($"[Fimbulwinter] Carry-over vehicle {extra.label} skipped: Vehicle Framework is not active.");
+                failed.Add(extra.label);
+                return;
+            }
+
+            Thing vehicle = RagnarokVehicleHooks.Restore(extra.payload, map);
+            if (vehicle != null) landed.Add(vehicle);
+            else failed.Add(extra.label);
         }
 
         private static bool ShouldApply(GameComponent_Ragnarok comp, CarryOverManifest manifest)

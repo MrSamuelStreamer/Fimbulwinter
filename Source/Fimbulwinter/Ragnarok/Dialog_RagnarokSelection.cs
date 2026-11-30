@@ -18,6 +18,7 @@ namespace Fimbulwinter.Ragnarok
             Colonist,
             Item,
             Building,
+            Vehicle,
         }
 
         private const float RowHeight = 32f;
@@ -41,6 +42,8 @@ namespace Fimbulwinter.Ragnarok
                 { Tab.Item, RagnarokCandidates.Items() },
                 { Tab.Building, RagnarokCandidates.Buildings() },
             };
+            if (RagnarokVehicleHooks.Available)
+                candidates[Tab.Vehicle] = RagnarokVehicleHooks.Candidates();
 
             forcePause = true;
             absorbInputAroundWindow = true;
@@ -82,12 +85,18 @@ namespace Fimbulwinter.Ragnarok
             return inRect.y + 38f + height + 8f;
         }
 
-        private List<TabRecord> TabRecords() => new List<TabRecord>
+        private List<TabRecord> TabRecords()
         {
-            MakeTab(Tab.Colonist, "MSSV_Ragnarok_TabColonist"),
-            MakeTab(Tab.Item, "MSSV_Ragnarok_TabItem"),
-            MakeTab(Tab.Building, "MSSV_Ragnarok_TabBuilding"),
-        };
+            List<TabRecord> tabs = new List<TabRecord>
+            {
+                MakeTab(Tab.Colonist, "MSSV_Ragnarok_TabColonist"),
+                MakeTab(Tab.Item, "MSSV_Ragnarok_TabItem"),
+                MakeTab(Tab.Building, "MSSV_Ragnarok_TabBuilding"),
+            };
+            if (candidates.ContainsKey(Tab.Vehicle))
+                tabs.Add(MakeTab(Tab.Vehicle, "MSSV_Ragnarok_TabVehicle"));
+            return tabs;
+        }
 
         private TabRecord MakeTab(Tab value, string key) =>
             new TabRecord(key.Translate(), () => { tab = value; scroll = Vector2.zero; }, tab == value);

@@ -36,7 +36,9 @@ namespace Fimbulwinter.Ragnarok
         {
             List<Pawn> pawns = new List<Pawn>(cyclic);
             CarryOverExtra thingExtra = null;
-            if (extra is Pawn extraPawn) pawns.Add(extraPawn);
+            // Vehicles are Pawns too, so test for them first: they travel as an extra, not a snapshot.
+            bool isVehicle = extra != null && RagnarokVehicleHooks.Available && RagnarokVehicleHooks.IsVehicle(extra);
+            if (!isVehicle && extra is Pawn extraPawn) pawns.Add(extraPawn);
             else if (extra != null) thingExtra = CarryOverExtra.FromThing(extra);
 
             int cycle = comp.lastAppliedCycle + 1;

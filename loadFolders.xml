@@ -3,5 +3,6 @@
   <v1.7>
     <li>/</li>
     <li>1.7</li>
+    <li IfModActive="SmashPhil.VehicleFramework">Compatibility/SmashPhil.VehicleFramework</li>
 	</v1.7>
 </loadFolders>

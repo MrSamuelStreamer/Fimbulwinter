@@ -22,6 +22,7 @@
   <MSSV_Ragnarok_TabColonist>Colonist</MSSV_Ragnarok_TabColonist>
   <MSSV_Ragnarok_TabItem>Item</MSSV_Ragnarok_TabItem>
   <MSSV_Ragnarok_TabBuilding>Building</MSSV_Ragnarok_TabBuilding>
+  <MSSV_Ragnarok_TabVehicle>Vehicle</MSSV_Ragnarok_TabVehicle>
   <MSSV_Ragnarok_NoCandidates>Nothing here can be carried over.</MSSV_Ragnarok_NoCandidates>
   <MSSV_Ragnarok_BringNothing>Bring nothing extra</MSSV_Ragnarok_BringNothing>
   <MSSV_Ragnarok_Confirm>Carry over</MSSV_Ragnarok_Confirm>

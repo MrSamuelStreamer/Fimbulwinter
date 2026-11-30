@@ -10,6 +10,7 @@ namespace Fimbulwinter.Ragnarok
     {
         Item,
         Building,
+        Vehicle,
     }
 
     /// <summary>
@@ -29,8 +30,22 @@ namespace Fimbulwinter.Ragnarok
         public int stackCount = 1;
         public string label;
 
+        /// <summary>Vehicle state from the Vehicle Framework compat assembly. Null for other kinds.</summary>
+        public XElement payload;
+
         public static CarryOverExtra FromThing(Thing thing)
         {
+            if (RagnarokVehicleHooks.Available && RagnarokVehicleHooks.IsVehicle(thing))
+            {
+                return new CarryOverExtra
+                {
+                    kind = CarryOverExtraKind.Vehicle,
+                    defName = thing.def.defName,
+                    label = thing.LabelCap,
+                    payload = RagnarokVehicleHooks.Capture(thing),
+                };
+            }
+
             // A building packed into a crate is carried as the building inside it.
             Thing source = thing is MinifiedThing minified ? minified.InnerThing : thing;
             bool isBuilding = source.def.category == ThingCategory.Building;
@@ -47,10 +62,14 @@ namespace Fimbulwinter.Ragnarok
             };
         }
 
-        /// <summary>Rebuilds the extra as things ready to drop. Empty if its def is gone.</summary>
+        /// <summary>
+        /// Rebuilds an item or building as things ready to drop. Empty if its def is gone.
+        /// Vehicles cannot travel by drop pod; the applier spawns them through the hooks.
+        /// </summary>
         public List<Thing> Restore()
         {
             List<Thing> result = new List<Thing>();
+            if (kind == CarryOverExtraKind.Vehicle) return result;
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
             ThingDef stuff = stuffDefName.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(stuffDefName);
             if (def == null)
@@ -97,7 +116,8 @@ namespace Fimbulwinter.Ragnarok
             new XAttribute("quality", quality),
             new XAttribute("hp", hitPoints),
             new XAttribute("count", stackCount),
-            new XAttribute("label", label ?? defName));
+            new XAttribute("label", label ?? defName),
+            payload);
 
         public static CarryOverExtra FromXml(XElement e)
         {
@@ -111,6 +131,7 @@ namespace Fimbulwinter.Ragnarok
                 hitPoints = (int)e.Attribute("hp"),
                 stackCount = (int)e.Attribute("count"),
                 label = (string)e.Attribute("label"),
+                payload = e.Element("vehicle"),
             };
         }
     }
