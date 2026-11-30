@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+    <!-- VE Lycans replacing Core Outlander Rough -->
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/FactionDef[defName="OutlanderRough"]/label</xpath>
+        <value>
+            <label>Lycanthropes</label>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/FactionDef[defName="OutlanderRough"]/description</xpath>
+        <value>
+            <description>These wolfmen have lived here for decades or centuries, and have lost most of the technology that brought them to this world. They usually work with simple machinery and defend themselves with advanced gunpowder weapons.\n\nThey are concerned with survival, and often attack people who may threaten their way of life.\n\nThis particular group has a streak of barbarity in them.</description>
+        </value>
+    </Operation>
+    <!-- B&S Returned xenotype replacing Ideology Cannibal Pirates -->
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/FactionDef[defName="CannibalPirate"]/label</xpath>
+        <value>
+            <label>Draugr</label>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/FactionDef[defName="CannibalPirate"]/description</xpath>
+        <value>
+            <description>These Draugr have lived here since ancient times, and are rumoured to consist entirely of the reanimated dead who have fallen to the frost. They usually work with simple machinery and defend themselves with advanced gunpowder weapons.\n\nThey cannot be reasoned with, and will attack any of the living.\n\nTheir undeath reduces their intelligence, but they are still capable of significant higher reasoning.</description>
+        </value>
+    </Operation>
+    <!-- VEM2 Travelling Merchants -->
+        <Operation Class="PatchOperationReplace">
+        <xpath>Defs/FactionDef[defName="VFEM2_MerchantGuild"]/label</xpath>
+        <value>
+            <label>Icewalker Nomadic Traders</label>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/FactionDef[defName="VFEM2_MerchantGuild"]/description</xpath>
+        <value>
+            <description>These traders travel the frozen wastelands searching for any abandoned treasure from ancient complexes. They are very advanced and wander the world with little difficulty.\n\nThey do not trade with currency, but instead use a barter system, trading their loot for valuable survival tools.\n\nThey do not settle in one place.</description>
+        </value>
+    </Operation>
+        <!-- VEM2 Savage Viking Clan -->
+        <Operation Class="PatchOperationReplace">
+        <xpath>Defs/FactionDef[defName="VFEM2_ClanSavage"]/label</xpath>
+        <value>
+            <label>Extremist Techno-Vikings</label>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/FactionDef[defName="VFEM2_ClanSavage"]/description</xpath>
+        <value>
+            <description>Our distant clanmens that arrived alongside us. Driven by an pact of vengeance caused by an argument long buried under the snows, they cannot be reasoned with and will attack trader or enemy alike.\n\nAlbeit not as technologically advanced as other factions, the nordmen can be a valuable ally and a terrible enemy due to their hardiness and savage, heathen ways.\n\nThis particular clan wreaks havoc in surrounding settlements and takes any survivors into slavery - it will be impossible to become their ally!</description>
+        </value>
+    </Operation>
+</Patch>

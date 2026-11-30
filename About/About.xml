@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Viking Flavour Pack</name>
+  <author>Mr Samuel Streamer</author>
+  <packageId>MrSamuelStreamer.VikingFlavourPack</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Big old viking fellas.</description>
+  <modDependencies>
+    <li>
+      <packageId>Ludeon.RimWorld.Biotech</packageId>
+      <displayName>Biotech</displayName>
+    </li>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+    <li>
+      <packageId>RedMattis.BigSmall.Core</packageId>
+      <displayName>Big and Small - Genes &amp; More</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2920751126</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>Ludeon.RimWorld.Biotech</li>
+    <li>brrainz.harmony</li>
+    <li>RedMattis.BigSmall.Core</li>
+    <li>vanillaexpanded.vmemese</li>
+    <li>MSS.FlavourPack</li>
+    <li>myf.lightseeker</li>
+  </loadAfter>
+</ModMetaData>

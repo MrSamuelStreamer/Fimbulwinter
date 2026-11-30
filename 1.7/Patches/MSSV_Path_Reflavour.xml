@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>              
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VanillaPsycastsExpanded.PsycasterPathDef[defName="LPLS_LightSeeker"]/label</xpath>
+        <value>
+            <Label>Ljósálfar's Path</Label>
+        </value>
+    </Operation>
+        <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VanillaPsycastsExpanded.PsycasterPathDef[defName="LPLS_LightSeeker"]/description</xpath>
+        <value>
+            <Description>Ljósálfar are practitioners of light magics, utilising both defensive healing abilities and boons for their allies, and powerful beams of light, weaponised to destroy their foes at terrifying speeds.</Description>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VanillaPsycastsExpanded.PsycasterPathDef[defName="VPE_Archon"]/label</xpath>
+        <value>
+            <Label>Wanderer's Path</Label>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VanillaPsycastsExpanded.PsycasterPathDef[defName="VPE_Archon"]/description</xpath>
+        <value>
+            <Description>The Wanderer's path is the path of a king, providing various buffs to the entire pantheon, but also ruling with an iron fist. It also contains the power to drain enemy psycasters and gain Psycast levels this way, stealing their knowledge.</Description>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VanillaPsycastsExpanded.PsycasterPathDef[defName="VPE_Protector"]/label</xpath>
+        <value>
+            <Label>Valkyrie's Path</Label>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VanillaPsycastsExpanded.PsycasterPathDef[defName="VPE_Protector"]/description</xpath>
+        <value>
+            <Description>The Valkyrie's path is focused on providing aid and protection to your warriors, protecting them from falling in battle, and escorting them to the halls of the slain should they fall.</Description>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VanillaPsycastsExpanded.PsycasterPathDef[defName="VPE_Staticlord"]/label</xpath>
+        <value>
+            <Label>Thunor's Path</Label>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VanillaPsycastsExpanded.PsycasterPathDef[defName="VPE_Staticlord"]/description</xpath>
+        <value>
+            <Description>The Thunder God's path is focused on blasting enemies with electricity, disabling electronics and controlling the storm itself.</Description>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VanillaPsycastsExpanded.PsycasterPathDef[defName="VPE_Technomancer"]/label</xpath>
+        <value>
+            <Label>W?land's Path</Label>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VanillaPsycastsExpanded.PsycasterPathDef[defName="VPE_Technomancer"]/description</xpath>
+        <value>
+            <Description>W?land's Path is for masters of technology, knowledge and research, capable of using psychic energy to aid in concept exploration, but also to breathe life into small-scale constructs that can help and defend them.</Description>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VanillaPsycastsExpanded.PsycasterPathDef[defName="VPE_Wildspeaker"]/label</xpath>
+        <value>
+            <Label>Norn's Path</Label>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VanillaPsycastsExpanded.PsycasterPathDef[defName="VPE_Wildspeaker"]/description</xpath>
+        <value>
+            <Description>The Norn's Path is a special path focused on the protection and embrace of nature. It focuses on both the defence of nature and the colony using natural means, but also the weaponisation of flora and fauna when necessary.</Description>
+        </value>
+    </Operation>
+</Patch>
