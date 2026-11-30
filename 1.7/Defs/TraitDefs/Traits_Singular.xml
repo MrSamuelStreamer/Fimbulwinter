@@ -2,6 +2,8 @@
 <Defs>
   <TraitDef>
     <defName>MSSV_Cyclic</defName>
+    <!-- Never rolled on random pawns: Ragnarok carries every Cyclical colonist over, so add it by hand. -->
+    <commonality>0</commonality>
     <degreeDatas>
       <li>
         <label>Cyclical</label>
