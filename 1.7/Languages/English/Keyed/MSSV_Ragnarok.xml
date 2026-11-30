@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MSSV_Ragnarok_SettingsCategory>Fimbulwinter</MSSV_Ragnarok_SettingsCategory>
+  <MSSV_Ragnarok_Enabled>Ragnarök loop</MSSV_Ragnarok_Enabled>
+  <MSSV_Ragnarok_EnabledTip>When the planetkiller strikes a game marked as the origin, save the Cyclic pawns, roll the credits and load the origin save again.</MSSV_Ragnarok_EnabledTip>
+  <MSSV_Ragnarok_StripGear>Strip gear from carried-over pawns</MSSV_Ragnarok_StripGear>
+  <MSSV_Ragnarok_StripGearTip>When on, Cyclic pawns keep the weapons and apparel they have in the origin save. When off, they bring their end-of-cycle weapons and apparel.</MSSV_Ragnarok_StripGearTip>
+  <MSSV_Ragnarok_OriginSave>Origin save</MSSV_Ragnarok_OriginSave>
+  <MSSV_Ragnarok_BundledOrigin>Bundled (Fimbulwinter)</MSSV_Ragnarok_BundledOrigin>
+  <MSSV_Ragnarok_NoBundledSave>This version of Fimbulwinter has no bundled origin save. Pick one of your own saves.</MSSV_Ragnarok_NoBundledSave>
+  <MSSV_Ragnarok_OriginMissing>The origin save "{0}" is not in your Saves folder.</MSSV_Ragnarok_OriginMissing>
+  <MSSV_Ragnarok_InGameOnly>Load a game to mark it as the origin.</MSSV_Ragnarok_InGameOnly>
+  <MSSV_Ragnarok_MarkOrigin>Mark current game as the origin</MSSV_Ragnarok_MarkOrigin>
+  <MSSV_Ragnarok_ClearCarryOver>Clear carry-over (start fresh)</MSSV_Ragnarok_ClearCarryOver>
+  <MSSV_Ragnarok_CarryOverCleared>Ragnarök carry-over cleared.</MSSV_Ragnarok_CarryOverCleared>
+  <MSSV_Ragnarok_OriginMarked>This game is now the Ragnarök origin. The game is paused: save it now, under the origin save name.</MSSV_Ragnarok_OriginMarked>
+  <MSSV_Ragnarok_NotOrigin>This game is not marked as a Ragnarök origin, or the loop is off in mod settings.</MSSV_Ragnarok_NotOrigin>
+  <MSSV_Ragnarok_Impact>The planetkiller has struck {0}. The world ends.\n\nThe cycle turns. These souls will wake again at the beginning:\n{1}</MSSV_Ragnarok_Impact>
+  <MSSV_Ragnarok_NoneSaved>nobody</MSSV_Ragnarok_NoneSaved>
+  <MSSV_Ragnarok_SomeFailed>\n\nCould not save: {0}. See the log.</MSSV_Ragnarok_SomeFailed>
+  <MSSV_Ragnarok_Continue>Continue</MSSV_Ragnarok_Continue>
+  <MSSV_Ragnarok_CreditsIntro>Fimbulwinter ends. Ragnarök begins.</MSSV_Ragnarok_CreditsIntro>
+  <MSSV_Ragnarok_LoadFailed>Could not load the origin save: {0}\n\nThe carry-over is kept. Load the origin save yourself to continue.</MSSV_Ragnarok_LoadFailed>
+  <MSSV_Ragnarok_NotPristine>A Ragnarök carry-over (cycle {0}) is waiting, but this save is not the clean origin. Load the origin save to apply it.</MSSV_Ragnarok_NotPristine>
+  <MSSV_Ragnarok_LetterLabel>Ragnarök: cycle {0}</MSSV_Ragnarok_LetterLabel>
+  <MSSV_Ragnarok_LetterText>The world has begun again.\n\nRemembered: {0}\nArrived: {1}</MSSV_Ragnarok_LetterText>
+  <MSSV_Ragnarok_LetterFailed>\n\nCould not restore: {0}. See the log.</MSSV_Ragnarok_LetterFailed>
+</LanguageData>

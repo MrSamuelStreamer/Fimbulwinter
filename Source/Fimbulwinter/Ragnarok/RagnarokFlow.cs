@@ -1,0 +1,133 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using MSSFP.PawnPortability.Defs;
+using MSSFP.PawnPortability.Export;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Portability = MSSFP.PawnPortability.PawnPortability;
+
+namespace Fimbulwinter.Ragnarok
+{
+    /// <summary>
+    /// The end of a cycle: snapshot the Cyclic pawns, tell the player, roll credits,
+    /// then load the origin save.
+    /// </summary>
+    public static class RagnarokFlow
+    {
+        public static bool ShouldTakeOver(out GameComponent_Ragnarok comp)
+        {
+            comp = GameComponent_Ragnarok.Instance;
+            return RagnarokMod.Settings.enabled && comp != null && comp.IsOrigin;
+        }
+
+        public static void Begin(GameComponent_Ragnarok comp)
+        {
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
+            ScreenFader.SetColor(Color.clear);
+
+            int cycle = comp.lastAppliedCycle + 1;
+            List<Pawn> cyclic = FindCyclicPawns();
+            List<string> failed = WriteCarryOver(comp, cycle, cyclic, out List<string> saved);
+
+            ShowImpactDialog(saved, failed);
+        }
+
+        public static List<Pawn> FindCyclicPawns() =>
+            PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction
+                .Where(p => p.RaceProps.Humanlike && p.story?.traits?.HasTrait(MSSVDefOf.MSSV_Cyclic) == true)
+                .ToList();
+
+        /// <summary>Writes this cycle's carry-over. Returns the names that failed to export.</summary>
+        private static List<string> WriteCarryOver(GameComponent_Ragnarok comp, int cycle,
+            List<Pawn> pawns, out List<string> saved)
+        {
+            saved = new List<string>();
+            List<string> failed = new List<string>();
+            CarryOverStore.Reset();
+
+            CarryOverManifest manifest = new CarryOverManifest
+            {
+                cycle = cycle,
+                originId = comp.originId,
+                createdUtc = DateTime.UtcNow.ToString("o"),
+            };
+
+            foreach (Pawn pawn in pawns)
+            {
+                string file = $"pawn_{pawn.ThingID}.xml";
+                ExportMetadata metadata = new ExportMetadata
+                {
+                    DefName = $"MSSV_Carry_{pawn.ThingID}",
+                    OriginSeries = "Fimbulwinter",
+                    NarrativeNotes = $"Ragnarok cycle {cycle}",
+                };
+
+                if (Portability.Export(pawn, CarryOverStore.PathFor(file), PawnTemplateMode.Snapshot, metadata))
+                {
+                    manifest.pawns.Add(new CarryOverPawn
+                    {
+                        thingId = pawn.ThingID,
+                        name = pawn.Name?.ToStringFull ?? pawn.LabelShort,
+                        file = file,
+                    });
+                    saved.Add(pawn.LabelShort);
+                }
+                else
+                {
+                    failed.Add(pawn.LabelShort);
+                }
+            }
+
+            CarryOverStore.Write(manifest);
+            return failed;
+        }
+
+        private static void ShowImpactDialog(List<string> saved, List<string> failed)
+        {
+            string savedText = saved.Count > 0
+                ? saved.ToLineList("  - ")
+                : "MSSV_Ragnarok_NoneSaved".Translate().ToString();
+            string text = "MSSV_Ragnarok_Impact".Translate(Find.World.info.name, savedText);
+            if (failed.Count > 0)
+                text += "MSSV_Ragnarok_SomeFailed".Translate(failed.ToCommaList());
+
+            DiaNode node = new DiaNode(text);
+            node.options.Add(new DiaOption("MSSV_Ragnarok_Continue".Translate())
+            {
+                action = RollCredits,
+                resolveTree = true,
+            });
+
+            Dialog_NodeTree dialog = new Dialog_NodeTree(node, true, false, null)
+            {
+                screenFillColor = Color.white,
+                silenceAmbientSound = true,
+                closeOnAccept = false,
+                closeOnCancel = false,
+            };
+            Find.WindowStack.Add(dialog);
+        }
+
+        private static void RollCredits()
+        {
+            Find.WindowStack.Add(new Screen_RagnarokCredits("MSSV_Ragnarok_CreditsIntro".Translate())
+            {
+                wonGame = false,
+                exitToMainMenu = false,
+            });
+        }
+
+        /// <summary>Called when the credits close.</summary>
+        public static void LoadOrigin()
+        {
+            if (OriginSave.TryLoad(out string reason)) return;
+
+            Find.WindowStack.Add(new Dialog_MessageBox(
+                "MSSV_Ragnarok_LoadFailed".Translate(reason),
+                "OK".Translate(),
+                GenScene.GoToMainMenu));
+        }
+    }
+}

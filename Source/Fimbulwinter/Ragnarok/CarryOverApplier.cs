@@ -1,0 +1,119 @@
+using System.Collections.Generic;
+using System.Linq;
+using MSSFP.PawnPortability.Defs;
+using RimWorld;
+using Verse;
+using Portability = MSSFP.PawnPortability.PawnPortability;
+
+namespace Fimbulwinter.Ragnarok
+{
+    /// <summary>
+    /// Applies a pending carry-over to the clean origin save: Cyclic pawns already in
+    /// the origin are overlaid in place, any others arrive by drop pod.
+    /// </summary>
+    public static class CarryOverApplier
+    {
+        public static void TryApplyPending(GameComponent_Ragnarok comp, bool force)
+        {
+            if (comp == null || (!force && !RagnarokMod.Settings.enabled)) return;
+
+            CarryOverManifest manifest = CarryOverStore.Read();
+            if (manifest == null || (!force && !ShouldApply(comp, manifest))) return;
+
+            Map map = Find.AnyPlayerHomeMap;
+            if (map == null)
+            {
+                Log.Warning("[Fimbulwinter] Carry-over pending, but there is no player home map to apply it to.");
+                return;
+            }
+
+            List<string> remembered = new List<string>();
+            List<Thing> arriving = new List<Thing>();
+            List<string> failed = new List<string>();
+            foreach (CarryOverPawn entry in manifest.pawns)
+                ApplyPawn(entry, remembered, arriving, failed);
+
+            if (arriving.Count > 0)
+                DropPodUtility.DropThingsNear(DropCellFinder.TradeDropSpot(map), map, arriving, forbid: false);
+
+            comp.lastAppliedCycle = manifest.cycle;
+            SendLetter(manifest.cycle, remembered, arriving, failed);
+        }
+
+        private static bool ShouldApply(GameComponent_Ragnarok comp, CarryOverManifest manifest)
+        {
+            // Another game's carry-over, or one this save line already has.
+            if (!comp.IsOrigin || manifest.originId != comp.originId) return false;
+            if (manifest.cycle <= comp.lastAppliedCycle) return false;
+
+            // Same game, but a later save (an autosave mid-cycle): applying would time-warp it.
+            if (!comp.IsPristineOrigin)
+            {
+                Messages.Message("MSSV_Ragnarok_NotPristine".Translate(manifest.cycle),
+                    MessageTypeDefOf.CautionInput, false);
+                return false;
+            }
+
+            return true;
+        }
+
+        private static void ApplyPawn(CarryOverPawn entry, List<string> remembered,
+            List<Thing> arriving, List<string> failed)
+        {
+            PawnTemplateDef def = Portability.LoadFromFile(CarryOverStore.PathFor(entry.file));
+            if (def == null)
+            {
+                failed.Add(entry.name);
+                return;
+            }
+
+            if (RagnarokMod.Settings.stripGear)
+            {
+                def.equipment = null;
+                def.apparel = null;
+            }
+
+            Pawn existing = FindPawn(entry);
+            if (existing != null)
+            {
+                if (Portability.ApplyTo(existing, def)) remembered.Add(existing.LabelShort);
+                else failed.Add(entry.name);
+                return;
+            }
+
+            Pawn created = Portability.Create(def, Faction.OfPlayer);
+            if (created != null) arriving.Add(created);
+            else failed.Add(entry.name);
+        }
+
+        /// <summary>
+        /// The origin and its descendants share ThingIDs, so the ID is the match key.
+        /// Name is only a fallback, for player pawns, when the ID is not found.
+        /// </summary>
+        private static Pawn FindPawn(CarryOverPawn entry)
+        {
+            List<Pawn> candidates = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive
+                .Concat(Find.WorldPawns.AllPawnsAlive)
+                .Where(p => p.RaceProps.Humanlike)
+                .ToList();
+
+            return candidates.FirstOrDefault(p => p.ThingID == entry.thingId)
+                   ?? candidates.FirstOrDefault(p => p.Faction == Faction.OfPlayer
+                                                     && p.Name?.ToStringFull == entry.name);
+        }
+
+        private static void SendLetter(int cycle, List<string> remembered, List<Thing> arriving, List<string> failed)
+        {
+            string none = "MSSV_Ragnarok_NoneSaved".Translate();
+            string rememberedText = remembered.Count > 0 ? remembered.ToCommaList() : none;
+            string arrivingText = arriving.Count > 0 ? arriving.Select(t => t.LabelShort).ToCommaList() : none;
+
+            string text = "MSSV_Ragnarok_LetterText".Translate(rememberedText, arrivingText);
+            if (failed.Count > 0)
+                text += "MSSV_Ragnarok_LetterFailed".Translate(failed.ToCommaList());
+
+            Find.LetterStack.ReceiveLetter("MSSV_Ragnarok_LetterLabel".Translate(cycle), text,
+                failed.Count > 0 ? LetterDefOf.NegativeEvent : LetterDefOf.PositiveEvent);
+        }
+    }
+}
