@@ -25,6 +25,9 @@ namespace Fimbulwinter.Ragnarok
         public string createdUtc;
         public List<CarryOverPawn> pawns = new List<CarryOverPawn>();
         public CarryOverExtra extra;
+
+        /// <summary>Cyclical colonists who died this cycle: their origin copies are killed on load.</summary>
+        public List<CarryOverPawn> dead = new List<CarryOverPawn>();
     }
 
     /// <summary>
@@ -71,7 +74,10 @@ namespace Fimbulwinter.Ragnarok
                     new XAttribute("thingId", p.thingId),
                     new XAttribute("name", p.name),
                     new XAttribute("file", p.file))),
-                manifest.extra?.ToXml());
+                manifest.extra?.ToXml(),
+                manifest.dead.Select(d => new XElement("dead",
+                    new XAttribute("thingId", d.thingId),
+                    new XAttribute("name", d.name ?? d.thingId))));
 
             Directory.CreateDirectory(Folder);
             string path = PathFor(ManifestFile);
@@ -109,6 +115,11 @@ namespace Fimbulwinter.Ragnarok
                         file = (string)e.Attribute("file"),
                     }).ToList(),
                     extra = CarryOverExtra.FromXml(root.Element("extra")),
+                    dead = root.Elements("dead").Select(e => new CarryOverPawn
+                    {
+                        thingId = (string)e.Attribute("thingId"),
+                        name = (string)e.Attribute("name"),
+                    }).ToList(),
                 };
             }
             catch (Exception ex)

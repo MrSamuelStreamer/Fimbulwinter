@@ -38,8 +38,17 @@ namespace Fimbulwinter.Ragnarok
             CarryOverExtra thingExtra = null;
             // Vehicles are Pawns too, so test for them first: they travel as an extra, not a snapshot.
             bool isVehicle = extra != null && RagnarokVehicleHooks.Available && RagnarokVehicleHooks.IsVehicle(extra);
-            if (!isVehicle && extra is Pawn extraPawn) pawns.Add(extraPawn);
-            else if (extra != null) thingExtra = CarryOverExtra.FromThing(extra);
+            if (!isVehicle && extra is Pawn extraPawn)
+            {
+                // Granted before the snapshot, so the colonist arrives Cyclical and stays in the loop.
+                if (RagnarokMod.Settings.grantCyclicToExtra && extraPawn.story?.traits?.HasTrait(MSSVDefOf.MSSV_Cyclic) == false)
+                    extraPawn.story.traits.GainTrait(new Trait(MSSVDefOf.MSSV_Cyclic));
+                pawns.Add(extraPawn);
+            }
+            else if (extra != null)
+            {
+                thingExtra = CarryOverExtra.FromThing(extra);
+            }
 
             int cycle = comp.lastAppliedCycle + 1;
             List<string> failed = WriteCarryOver(comp, cycle, pawns, thingExtra, out List<string> saved);
@@ -93,6 +102,7 @@ namespace Fimbulwinter.Ragnarok
                 }
             }
 
+            manifest.dead = comp.DeadCyclicStillDead(manifest.pawns);
             CarryOverStore.Write(manifest);
             return failed;
         }
