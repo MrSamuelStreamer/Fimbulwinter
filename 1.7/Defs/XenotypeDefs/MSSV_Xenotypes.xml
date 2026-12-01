@@ -9,6 +9,7 @@
     <inheritable>true</inheritable>
     <genes>
       <li>Ageless</li>
+      <li>ArchiteMetabolism</li>
       <li MayRequire="redmattis.bigsmall.core">BS_JotunArchiteMetabolism</li>
       <li>DiseaseFree</li>
       <li MayRequire="redmattis.bigsmall.core">BS_GainSoulOnRecruit</li>
@@ -35,6 +36,7 @@
     <inheritable>true</inheritable>
     <genes>
       <li>Ageless</li>
+      <li>ArchiteMetabolism</li>
       <li>DiseaseFree</li>
       <li MayRequire="redmattis.bigsmall.core">BS_Glamour</li>
       <li>PsychicAbility_Extreme</li>
@@ -50,7 +52,7 @@
       <li MayRequire="redmattis.bigsmall.core">BS_MenacingAngelwings</li>
       <li MayRequire="vanillaracesexpanded.lycanthrope">VRE_ImprovedDodge</li>
       <li>AptitudeRemarkable_Melee</li>
-      <li MayRequire="theo.evenmorepsygenes">Gene_Lightseeker</li>
+      <li MayRequire="theo.evenmorepsygenes">Gene_Protector</li>
     </genes>
   </XenotypeDef>
   <XenotypeDef>
@@ -62,6 +64,7 @@
     <inheritable>true</inheritable>
     <genes>
       <li>Ageless</li>
+      <li>ArchiteMetabolism</li>
       <li MayRequire="redmattis.bigsmall.core">BS_JotunArchiteMetabolism</li>
       <li>DiseaseFree</li>
       <li MayRequire="redmattis.bigsmall.core">BS_Very_Passioned_Learning_Gene</li>

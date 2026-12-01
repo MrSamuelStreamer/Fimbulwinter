@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ScenarioDef Name="Crashlanded" ParentName="ScenarioBase">
+    <defName>MSSV_Fimbulwinter</defName>
+    <label>Fimbulwinter</label>
+    <description>Fimbulwinter is the long dark and cold before Ragnarök occurs and time begins fresh.
+
+Imperial scientist Wotan was experimenting on a never before seen Mechanoid superweapon, extracting terrifying new natites that give unrivaled psycasting abilities when hubris struck, and the Mechanoid superweapon escaped.
+
+The once lush world was plunged into frost and darkness, and the Empire, taking no chances with Mechanoid superweapons, dispatched a planetkiller to destroy the world.
+
+In 60 days the world will end. Or will it?
+
+An unexplainable space-time anomaly caused by the Johnson-Tanaka magnetic particle tachyon-collider array containing the Mechanoid superweapon might interact with the planetkillers blast, and has the potential to skip the hole planet back to the beginning, when this mess first began...
+</description>
+    <scenario>
+      <summary>A frozen world stuck in a time loop with seemingly no escape.</summary>
+      <parts>
+			<li Class="ScenPart_PlanetLayer">
+				<def>PlanetLayer</def>
+				<layer>Orbit</layer>
+				<settingsDef>Orbit</settingsDef>
+				<hide>True</hide>
+				<tag>Orbit</tag>
+				<connections>
+					<li>
+						<tag>Surface</tag>
+						<zoomMode>ZoomIn</zoomMode>
+					</li>
+				</connections>
+			</li>
+			<li Class="ScenPart_GameStartDialog">
+				<def>GameStartDialog</def>
+				<text />
+				<textKey>GameStartDialog</textKey>
+				<closeSound>GameStartSting</closeSound>
+			</li>
+			<li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+				<def>ConfigPage_ConfigureStartingPawns</def>
+				<pawnChoiceCount>3</pawnChoiceCount>
+				<pawnCount>3</pawnCount>
+			</li>
+			<li Class="ScenPart_PlayerPawnsArriveMethod">
+				<def>PlayerPawnsArriveMethod</def>
+			</li>
+			<li Class="ScenPart_ScatterThingsNearPlayerStart">
+				<def>ScatterThingsNearPlayerStart</def>
+				<thingDef>VFEM2_Sweetroll</thingDef>
+				<count>25</count>
+			</li>
+			<li Class="ScenPart_ScatterThingsNearPlayerStart">
+				<def>ScatterThingsNearPlayerStart</def>
+				<thingDef>VFEM2_Mead</thingDef>
+				<count>5</count>
+			</li>
+			<li Class="ScenPart_ScatterThingsNearPlayerStart">
+				<def>ScatterThingsNearPlayerStart</def>
+				<thingDef>VFEM2_FocusDraught</thingDef>
+				<count>5</count>
+			</li>
+			<li Class="ScenPart_ScatterThingsNearPlayerStart">
+				<def>ScatterThingsNearPlayerStart</def>
+				<thingDef>Steel</thingDef>
+				<count>255</count>
+			</li>
+			<li Class="ScenPart_ScatterThingsNearPlayerStart">
+				<def>ScatterThingsNearPlayerStart</def>
+				<thingDef>WoodLog</thingDef>
+				<count>255</count>
+			</li>
+			<li Class="ScenPart_ScatterThingsNearPlayerStart">
+				<def>ScatterThingsNearPlayerStart</def>
+				<thingDef>ComponentIndustrial</thingDef>
+				<count>15</count>
+			</li>
+			<li Class="ScenPart_ScatterThingsNearPlayerStart">
+				<def>ScatterThingsNearPlayerStart</def>
+				<thingDef>ComponentSpacer</thingDef>
+				<count>2</count>
+			</li>
+			<li Class="ScenPart_StartingAnimal">
+				<def>StartingAnimal</def>
+				<animalKind>Wolf_ROE_NordbergAlpha</animalKind>
+				<count>1</count>
+				<bondToRandomPlayerPawnChance>0.5</bondToRandomPlayerPawnChance>
+			</li>
+			<li Class="ScenPart_StartingAnimal">
+				<def>StartingAnimal</def>
+				<animalKind>MSSFP_Raven</animalKind>
+				<count>1</count>
+				<bondToRandomPlayerPawnChance>0.5</bondToRandomPlayerPawnChance>
+			</li>
+			<li Class="ScenPart_StartingAnimal">
+				<def>StartingAnimal</def>
+				<animalKind>MSSFP_Raven</animalKind>
+				<count>1</count>
+				<bondToRandomPlayerPawnChance>0.5</bondToRandomPlayerPawnChance>
+			</li>
+			<li Class="Vehicles.ScenPart_StartingVehicle">
+				<def>StartingVehicle</def>
+				<vehicleDef>AV_Longship</vehicleDef>
+			</li>
+			<li Class="ScenPart_DisableIncident">
+				<def>DisableIncident</def>
+				<incident>GiveQuest_EndGame_RoyalAscent</incident>
+			</li>
+			<li Class="Rokk.Playwright.ScenParts.WinCondition_Conquest">
+				<def>Playwright_WinCondition_Conquest</def>
+				<IgnoreOrbitalSettlements>True</IgnoreOrbitalSettlements>
+			</li>
+			<li Class="ScenPart_GameCondition">
+				<def>GameCondition_Planetkiller</def>
+				<durationDayS>60</durationDayS>
+			</li>
+			<li Class="ScenPart_DisableIncident">
+				<def>DisableIncident</def>
+				<incident>GiveQuest_MechanoidSignal</incident>
+			</li>
+			<li Class="ScenarioFactionTechLevel.ScenPart_SetTechLevel">
+				<def>ScenarioFactionTechLevel</def>
+				<techLevel>Industrial</techLevel>
+			</li>
+		</parts>
+    </scenario>
+  </ScenarioDef>
+</Defs>

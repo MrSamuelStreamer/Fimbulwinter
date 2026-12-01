@@ -3,13 +3,13 @@
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/VanillaPsycastsExpanded.PsycasterPathDef[defName="LPLS_LightSeeker"]/label</xpath>
         <value>
-            <Label>Ljósálfar's Path</Label>
+            <Label>Ljosalfar's Path</Label>
         </value>
     </Operation>
         <Operation Class="PatchOperationReplace">
         <xpath>Defs/VanillaPsycastsExpanded.PsycasterPathDef[defName="LPLS_LightSeeker"]/description</xpath>
         <value>
-            <Description>Ljósálfar are practitioners of light magics, utilising both defensive healing abilities and boons for their allies, and powerful beams of light, weaponised to destroy their foes at terrifying speeds.</Description>
+            <Description>Ljosalfar are practitioners of light magics, utilising both defensive healing abilities and boons for their allies, and powerful beams of light, weaponised to destroy their foes at terrifying speeds.</Description>
         </value>
     </Operation>
     <Operation Class="PatchOperationReplace">
@@ -51,13 +51,13 @@
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/VanillaPsycastsExpanded.PsycasterPathDef[defName="VPE_Technomancer"]/label</xpath>
         <value>
-            <Label>W?land's Path</Label>
+            <Label>Weyland's Path</Label>
         </value>
     </Operation>
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/VanillaPsycastsExpanded.PsycasterPathDef[defName="VPE_Technomancer"]/description</xpath>
         <value>
-            <Description>W?land's Path is for masters of technology, knowledge and research, capable of using psychic energy to aid in concept exploration, but also to breathe life into small-scale constructs that can help and defend them.</Description>
+            <Description>Weyland's Path is for masters of technology, knowledge and research, capable of using psychic energy to aid in concept exploration, but also to breathe life into small-scale constructs that can help and defend them.</Description>
         </value>
     </Operation>
     <Operation Class="PatchOperationReplace">
