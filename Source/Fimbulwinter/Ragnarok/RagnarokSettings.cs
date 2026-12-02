@@ -12,6 +12,11 @@ namespace Fimbulwinter.Ragnarok
         public bool stripGear;
         public bool grantCyclicToExtra = true;
 
+        /// <summary>Items carried =cycles already carried over x per cycle, up to the cap (0 = no cap).</summary>
+        public bool carryItems = true;
+        public int itemSlotsPerCycle = 1;
+        public int itemSlotCap;
+
         public bool UsesBundledOrigin => originSave.NullOrEmpty();
 
         public override void ExposeData()
@@ -21,6 +26,9 @@ namespace Fimbulwinter.Ragnarok
             Scribe_Values.Look(ref originSave, "originSave", BundledOrigin);
             Scribe_Values.Look(ref stripGear, "stripGear", false);
             Scribe_Values.Look(ref grantCyclicToExtra, "grantCyclicToExtra", true);
+            Scribe_Values.Look(ref carryItems, "carryItems", true);
+            Scribe_Values.Look(ref itemSlotsPerCycle, "itemSlotsPerCycle", 1);
+            Scribe_Values.Look(ref itemSlotCap, "itemSlotCap", 0);
         }
     }
 }

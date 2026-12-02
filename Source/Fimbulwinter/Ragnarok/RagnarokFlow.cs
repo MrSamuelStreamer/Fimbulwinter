@@ -28,11 +28,21 @@ namespace Fimbulwinter.Ragnarok
             ScreenFader.SetColor(Color.clear);
 
             List<Pawn> cyclic = FindCyclicPawns();
-            Find.WindowStack.Add(new Dialog_RagnarokSelection(cyclic, extra => Finish(comp, cyclic, extra)));
+            Find.WindowStack.Add(new Dialog_RagnarokSelection(cyclic, extra => PickItems(comp, cyclic, extra)));
         }
 
-        /// <summary>After the pick: an extra colonist travels as a pawn entry, anything else as an extra.</summary>
-        private static void Finish(GameComponent_Ragnarok comp, List<Pawn> cyclic, Thing extra)
+        /// <summary>After the one extra: the item stacks earned by earlier cycles, if any.</summary>
+        private static void PickItems(GameComponent_Ragnarok comp, List<Pawn> cyclic, Thing extra)
+        {
+            int slots = CarriedItems.SlotsFor(comp);
+            if (slots > 0)
+                Find.WindowStack.Add(new Dialog_RagnarokItems(slots, extra, items => Finish(comp, cyclic, extra, items)));
+            else
+                Finish(comp, cyclic, extra, new List<Thing>());
+        }
+
+        /// <summary>After the picks: an extra colonist travels as a pawn entry, anything else as an extra.</summary>
+        private static void Finish(GameComponent_Ragnarok comp, List<Pawn> cyclic, Thing extra, List<Thing> items)
         {
             List<Pawn> pawns = new List<Pawn>(cyclic);
             CarryOverExtra thingExtra = null;
@@ -50,9 +60,14 @@ namespace Fimbulwinter.Ragnarok
                 thingExtra = CarryOverExtra.FromThing(extra);
             }
 
+            List<CarryOverExtra> carried = CarriedItems.Capture(items);
+            List<string> alsoCarried = new List<string>();
+            if (thingExtra != null) alsoCarried.Add(thingExtra.label);
+            alsoCarried.AddRange(CarriedItems.Labels(carried));
+
             int cycle = comp.lastAppliedCycle + 1;
-            List<string> failed = WriteCarryOver(comp, cycle, pawns, thingExtra, out List<string> saved);
-            ShowImpactDialog(saved, thingExtra?.label, failed);
+            List<string> failed = WriteCarryOver(comp, cycle, pawns, thingExtra, carried, out List<string> saved);
+            ShowImpactDialog(saved, alsoCarried, failed);
         }
 
         public static List<Pawn> FindCyclicPawns() =>
@@ -62,7 +77,7 @@ namespace Fimbulwinter.Ragnarok
 
         /// <summary>Writes this cycle's carry-over. Returns the names that failed to export.</summary>
         private static List<string> WriteCarryOver(GameComponent_Ragnarok comp, int cycle,
-            List<Pawn> pawns, CarryOverExtra extra, out List<string> saved)
+            List<Pawn> pawns, CarryOverExtra extra, List<CarryOverExtra> carried, out List<string> saved)
         {
             saved = new List<string>();
             List<string> failed = new List<string>();
@@ -74,6 +89,7 @@ namespace Fimbulwinter.Ragnarok
                 originId = comp.originId,
                 createdUtc = DateTime.UtcNow.ToString("o"),
                 extra = extra,
+                carried = carried,
             };
 
             foreach (Pawn pawn in pawns)
@@ -107,12 +123,14 @@ namespace Fimbulwinter.Ragnarok
             return failed;
         }
 
-        private static void ShowImpactDialog(List<string> saved, string extraLabel, List<string> failed)
+        private static void ShowImpactDialog(List<string> saved, List<string> alsoCarried, List<string> failed)
         {
             string savedText = saved.Count > 0
                 ? saved.ToLineList("  - ")
                 : "MSSV_Ragnarok_NoneSaved".Translate().ToString();
-            string extraText = extraLabel ?? "MSSV_Ragnarok_Nothing".Translate().ToString();
+            string extraText = alsoCarried.Count > 0
+                ? alsoCarried.ToCommaList()
+                : "MSSV_Ragnarok_Nothing".Translate().ToString();
             string text = "MSSV_Ragnarok_Impact".Translate(Find.World.info.name, savedText, extraText);
             if (failed.Count > 0)
                 text += "MSSV_Ragnarok_SomeFailed".Translate(failed.ToCommaList());
