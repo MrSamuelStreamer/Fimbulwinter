@@ -8,8 +8,8 @@ using Verse;
 namespace Fimbulwinter.Ragnarok
 {
     /// <summary>
-    /// Second end-of-cycle pick, after the one extra: up to <c>slots</c> item stacks from the
-    /// home maps. Shown only when the player has earned slots (not in the first cycle).
+    /// Second end-of-cycle pick, after the one extra: up to <c>slots</c> items from the
+    /// home maps, one item from each chosen stack. Shown only when the player has earned slots (not in the first cycle).
     /// </summary>
     public class Dialog_RagnarokItems : Window
     {

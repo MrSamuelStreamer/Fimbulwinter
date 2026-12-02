@@ -7,7 +7,7 @@ using Verse;
 namespace Fimbulwinter.Ragnarok
 {
     /// <summary>
-    /// The items picked to carry into the next cycle, one stack each, on top of the one extra.
+    /// The items picked to carry into the next cycle, one item each, on top of the one extra.
     /// Each item is stored with the same codec as the extra (CarryOverExtra), so any fix to how
     /// items are kept (style, quality, stuff) applies here too. Keep all codec calls in this file.
     /// </summary>
@@ -29,8 +29,17 @@ namespace Fimbulwinter.Ragnarok
             return slots;
         }
 
+        /// <summary>Each pick carries a single item, never the whole stack it was taken from.</summary>
         public static List<CarryOverExtra> Capture(IEnumerable<Thing> things) =>
-            things.Select(CarryOverExtra.FromThing).ToList();
+            things.Select(CaptureOne).ToList();
+
+        private static CarryOverExtra CaptureOne(Thing thing)
+        {
+            CarryOverExtra item = CarryOverExtra.FromThing(thing);
+            item.stackCount = 1;
+            item.label = thing.LabelCapNoCount;
+            return item;
+        }
 
         /// <summary>Null when nothing is carried, so the manifest has no empty element.</summary>
         public static XElement ToXml(List<CarryOverExtra> items) =>

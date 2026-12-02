@@ -12,7 +12,7 @@ namespace Fimbulwinter.Ragnarok
         public bool stripGear;
         public bool grantCyclicToExtra = true;
 
-        /// <summary>Item stacks carried = cycles already carried over x per cycle, up to the cap (0 = no cap).</summary>
+        /// <summary>Items carried =cycles already carried over x per cycle, up to the cap (0 = no cap).</summary>
         public bool carryItems = true;
         public int itemSlotsPerCycle = 1;
         public int itemSlotCap;
