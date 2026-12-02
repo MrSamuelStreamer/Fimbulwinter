@@ -4,7 +4,7 @@
   <MSSV_Ragnarok_Enabled>Ragnarök loop</MSSV_Ragnarok_Enabled>
   <MSSV_Ragnarok_EnabledTip>When the planetkiller strikes a game marked as the origin, save the Cyclic pawns, roll the credits and load the origin save again.</MSSV_Ragnarok_EnabledTip>
   <MSSV_Ragnarok_StripGear>Strip gear from carried-over pawns</MSSV_Ragnarok_StripGear>
-  <MSSV_Ragnarok_StripGearTip>When on, Cyclic pawns keep the weapons and apparel they have in the origin save. When off, they bring their end-of-cycle weapons and apparel.</MSSV_Ragnarok_StripGearTip>
+  <MSSV_Ragnarok_StripGearTip>When on, Cyclic pawns keep the weapons, apparel and inventory they have in the origin save. When off, they bring their end-of-cycle weapons, apparel and inventory.</MSSV_Ragnarok_StripGearTip>
   <MSSV_Ragnarok_GrantCyclic>Make the extra colonist Cyclical</MSSV_Ragnarok_GrantCyclic>
   <MSSV_Ragnarok_GrantCyclicTip>When on, the colonist chosen as the one extra thing gains the Cyclical trait, so they are carried over automatically in every cycle after. When off, they come through once.</MSSV_Ragnarok_GrantCyclicTip>
   <MSSV_Ragnarok_LetterLost>\n\nLost to the cycle: {0}. They died before the end, and stay dead.</MSSV_Ragnarok_LetterLost>

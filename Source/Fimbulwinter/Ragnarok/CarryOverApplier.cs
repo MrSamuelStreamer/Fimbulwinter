@@ -119,6 +119,7 @@ namespace Fimbulwinter.Ragnarok
             {
                 def.equipment = null;
                 def.apparel = null;
+                def.inventory = null;
             }
 
             Pawn existing = FindPawn(entry);
