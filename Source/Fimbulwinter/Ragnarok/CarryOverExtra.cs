@@ -23,12 +23,18 @@ namespace Fimbulwinter.Ragnarok
         public CarryOverExtraKind kind;
 
         /// <summary>The stored thing. For a vehicle only its def and label are used.</summary>
-        public CarriedItem item;
+        public CarriedItem item = new CarriedItem();
 
         /// <summary>Vehicle state from the Vehicle Framework compat assembly. Null for other kinds.</summary>
         public XElement payload;
 
-        public string label => item?.label ?? item?.defName;
+        // The fields this class had before CarriedItem, kept settable for existing callers.
+        public string defName { get => item.defName; set => item.defName = value; }
+        public string stuffDefName { get => item.stuffDefName; set => item.stuffDefName = value; }
+        public int quality { get => item.quality; set => item.quality = value; }
+        public int hitPoints { get => item.hitPoints; set => item.hitPoints = value; }
+        public int stackCount { get => item.stackCount; set => item.stackCount = value; }
+        public string label { get => item.label ?? item.defName; set => item.label = value; }
 
         public static CarryOverExtra FromThing(Thing thing)
         {
