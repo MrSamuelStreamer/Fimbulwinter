@@ -26,6 +26,9 @@ namespace Fimbulwinter.Ragnarok
         public List<CarryOverPawn> pawns = new List<CarryOverPawn>();
         public CarryOverExtra extra;
 
+        /// <summary>Item stacks earned by earlier cycles, on top of the one extra.</summary>
+        public List<CarryOverExtra> carried = new List<CarryOverExtra>();
+
         /// <summary>Cyclical colonists who died this cycle: their origin copies are killed on load.</summary>
         public List<CarryOverPawn> dead = new List<CarryOverPawn>();
     }
@@ -75,6 +78,7 @@ namespace Fimbulwinter.Ragnarok
                     new XAttribute("name", p.name),
                     new XAttribute("file", p.file))),
                 manifest.extra?.ToXml(),
+                CarriedItems.ToXml(manifest.carried),
                 manifest.dead.Select(d => new XElement("dead",
                     new XAttribute("thingId", d.thingId),
                     new XAttribute("name", d.name ?? d.thingId))));
@@ -115,6 +119,7 @@ namespace Fimbulwinter.Ragnarok
                         file = (string)e.Attribute("file"),
                     }).ToList(),
                     extra = CarryOverExtra.FromXml(root.Element("extra")),
+                    carried = CarriedItems.FromXml(root),
                     dead = root.Elements("dead").Select(e => new CarryOverPawn
                     {
                         thingId = (string)e.Attribute("thingId"),

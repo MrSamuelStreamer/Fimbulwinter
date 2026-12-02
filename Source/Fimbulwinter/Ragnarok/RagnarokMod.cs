@@ -33,6 +33,7 @@ namespace Fimbulwinter.Ragnarok
                 "MSSV_Ragnarok_StripGearTip".Translate());
             list.CheckboxLabeled("MSSV_Ragnarok_GrantCyclic".Translate(), ref Settings.grantCyclicToExtra,
                 "MSSV_Ragnarok_GrantCyclicTip".Translate());
+            DrawItemSettings(list);
             list.Gap();
 
             string current = Settings.UsesBundledOrigin
@@ -46,6 +47,23 @@ namespace Fimbulwinter.Ragnarok
 
             DrawGameButtons(list);
             list.End();
+        }
+
+        private static void DrawItemSettings(Listing_Standard list)
+        {
+            list.CheckboxLabeled("MSSV_Ragnarok_CarryItems".Translate(), ref Settings.carryItems,
+                "MSSV_Ragnarok_CarryItemsTip".Translate());
+            if (!Settings.carryItems) return;
+
+            Settings.itemSlotsPerCycle = Mathf.RoundToInt(list.SliderLabeled(
+                "MSSV_Ragnarok_ItemSlotsPerCycle".Translate(Settings.itemSlotsPerCycle),
+                Settings.itemSlotsPerCycle, 1f, 5f, 0.6f));
+            string cap = Settings.itemSlotCap > 0
+                ? Settings.itemSlotCap.ToString()
+                : "MSSV_Ragnarok_ItemSlotNoCap".Translate().ToString();
+            Settings.itemSlotCap = Mathf.RoundToInt(list.SliderLabeled(
+                "MSSV_Ragnarok_ItemSlotCap".Translate(cap), Settings.itemSlotCap, 0f, 20f, 0.6f,
+                "MSSV_Ragnarok_ItemSlotCapTip".Translate()));
         }
 
         private static void DrawGameButtons(Listing_Standard list)

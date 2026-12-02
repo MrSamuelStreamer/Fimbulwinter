@@ -7,6 +7,12 @@
   <MSSV_Ragnarok_StripGearTip>When on, Cyclic pawns keep the weapons and apparel they have in the origin save. When off, they bring their end-of-cycle weapons and apparel.</MSSV_Ragnarok_StripGearTip>
   <MSSV_Ragnarok_GrantCyclic>Make the extra colonist Cyclical</MSSV_Ragnarok_GrantCyclic>
   <MSSV_Ragnarok_GrantCyclicTip>When on, the colonist chosen as the one extra thing gains the Cyclical trait, so they are carried over automatically in every cycle after. When off, they come through once.</MSSV_Ragnarok_GrantCyclicTip>
+  <MSSV_Ragnarok_CarryItems>Carry items between cycles</MSSV_Ragnarok_CarryItems>
+  <MSSV_Ragnarok_CarryItemsTip>When on, each cycle already carried into this save earns item slots. At Ragnarök you pick that many item stacks from your home maps, and they arrive by drop pod in the next cycle. The first cycle has no slots.</MSSV_Ragnarok_CarryItemsTip>
+  <MSSV_Ragnarok_ItemSlotsPerCycle>Item slots per completed cycle: {0}</MSSV_Ragnarok_ItemSlotsPerCycle>
+  <MSSV_Ragnarok_ItemSlotCap>Most item slots: {0}</MSSV_Ragnarok_ItemSlotCap>
+  <MSSV_Ragnarok_ItemSlotCapTip>The most item stacks you can ever carry. 0 means no limit.</MSSV_Ragnarok_ItemSlotCapTip>
+  <MSSV_Ragnarok_ItemSlotNoCap>no limit</MSSV_Ragnarok_ItemSlotNoCap>
   <MSSV_Ragnarok_LetterLost>\n\nLost to the cycle: {0}. They died before the end, and stay dead.</MSSV_Ragnarok_LetterLost>
   <MSSV_Ragnarok_OriginSave>Origin save</MSSV_Ragnarok_OriginSave>
   <MSSV_Ragnarok_BundledOrigin>Bundled (Fimbulwinter)</MSSV_Ragnarok_BundledOrigin>
@@ -29,6 +35,9 @@
   <MSSV_Ragnarok_NoCandidates>Nothing here can be carried over.</MSSV_Ragnarok_NoCandidates>
   <MSSV_Ragnarok_BringNothing>Bring nothing extra</MSSV_Ragnarok_BringNothing>
   <MSSV_Ragnarok_Confirm>Carry over</MSSV_Ragnarok_Confirm>
+  <MSSV_Ragnarok_ItemsTitle>Ragnarök: choose up to {0} items</MSSV_Ragnarok_ItemsTitle>
+  <MSSV_Ragnarok_ItemsIntro>The cycles you have lived through let you carry {0} item stacks into the next one. Each pick is one whole stack. Chosen: {1} of {0}.\n\nOnly items lying on your home maps can be picked. Drop anything a colonist holds first.</MSSV_Ragnarok_ItemsIntro>
+  <MSSV_Ragnarok_ItemsClear>Clear choices</MSSV_Ragnarok_ItemsClear>
   <MSSV_Ragnarok_NoneSaved>nobody</MSSV_Ragnarok_NoneSaved>
   <MSSV_Ragnarok_SomeFailed>\n\nCould not save: {0}. See the log.</MSSV_Ragnarok_SomeFailed>
   <MSSV_Ragnarok_Continue>Continue</MSSV_Ragnarok_Continue>
