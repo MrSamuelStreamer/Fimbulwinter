@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using MSSFP.PawnPortability.Defs;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 using Portability = MSSFP.PawnPortability.PawnPortability;
 
@@ -129,7 +130,7 @@ namespace Fimbulwinter.Ragnarok
             {
                 if (Portability.ApplyTo(existing, def))
                 {
-                    remembered.Add(existing.LabelShort);
+                    if (!FreeAsColonist(existing, arriving)) remembered.Add(existing.LabelShort);
                     GiveRagnarokMemory(existing);
                 }
                 else
@@ -148,6 +149,45 @@ namespace Fimbulwinter.Ragnarok
             else
             {
                 failed.Add(entry.name);
+            }
+        }
+
+        /// <summary>
+        /// ApplyTo restores what a pawn is, not where it is or whose side it is on. A pawn
+        /// recruited later in the cycle can still be in an ancient cryptosleep casket, or a
+        /// world pawn, in another faction, in the origin save. Kept pawns always come back as
+        /// free player colonists. Returns true when the pawn was pulled out to arrive by drop pod.
+        /// </summary>
+        private static bool FreeAsColonist(Pawn pawn, List<Thing> arriving)
+        {
+            if (pawn.Faction != Faction.OfPlayer || pawn.IsPrisoner || pawn.IsSlave)
+                RecruitUtility.Recruit(pawn, Faction.OfPlayer);
+
+            if (!NeedsReleasing(pawn)) return false;
+            // A kidnapped colonist keeps the player faction; the kidnappers would otherwise convert them later.
+            foreach (Faction faction in Find.FactionManager.AllFactions)
+                if (faction.kidnapped?.KidnappedPawnsListForReading.Contains(pawn) == true)
+                    faction.kidnapped.RemoveKidnappedPawn(pawn);
+            pawn.holdingOwner?.Remove(pawn);
+            if (Find.WorldPawns.Contains(pawn)) Find.WorldPawns.RemovePawn(pawn);
+            arriving.Add(pawn);
+            return true;
+        }
+
+        /// <summary>
+        /// Spawned, caravan, carried and travelling pawns are already with the colony, and so is
+        /// a pawn in a player building (their own casket or shuttle). Anything else is not.
+        /// </summary>
+        private static bool NeedsReleasing(Pawn pawn)
+        {
+            if (pawn.Spawned || pawn.IsCaravanMember() || pawn.CarriedBy != null) return false;
+            if (ThingOwnerUtility.AnyParentIs<TravellingTransporters>(pawn)) return false;
+
+            switch (pawn.ParentHolder)
+            {
+                case Thing holder: return holder.Faction != Faction.OfPlayer;
+                case ThingComp comp: return comp.parent.Faction != Faction.OfPlayer;
+                default: return Find.WorldPawns.Contains(pawn);
             }
         }
 
