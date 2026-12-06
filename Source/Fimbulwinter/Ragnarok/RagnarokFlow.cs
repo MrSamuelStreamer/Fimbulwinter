@@ -105,6 +105,7 @@ namespace Fimbulwinter.Ragnarok
 
                 if (Portability.Export(pawn, CarryOverStore.PathFor(file), PawnTemplateMode.Snapshot, metadata))
                 {
+                    PsycastCarry.Write(pawn, file);
                     manifest.pawns.Add(new CarryOverPawn
                     {
                         thingId = pawn.ThingID,

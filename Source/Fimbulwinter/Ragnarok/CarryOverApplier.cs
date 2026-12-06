@@ -131,6 +131,7 @@ namespace Fimbulwinter.Ragnarok
             {
                 if (Portability.ApplyTo(existing, def))
                 {
+                    PsycastCarry.Restore(existing, entry.file);
                     remembered.Add(existing.LabelShort);
                     GiveRagnarokMemory(existing);
                 }
@@ -144,6 +145,7 @@ namespace Fimbulwinter.Ragnarok
             Pawn created = Portability.Create(def, Faction.OfPlayer);
             if (created != null)
             {
+                PsycastCarry.Restore(created, entry.file);
                 arriving.Add(created);
                 GiveRagnarokMemory(created);
             }
