@@ -14,7 +14,7 @@ namespace Fimbulwinter.Ragnarok
     /// <summary>
     /// The psycasts a kept pawn chose, with Vanilla Psycasts Expanded. VPE keeps them outside
     /// the pawn snapshot: the learned psycasts in the Vanilla Expanded Framework ability comp,
-    /// and the points, paths and foci on its psycast hediff. The snapshot only restores the
+    /// and the points, paths, foci and psysets on its psycast hediff. The snapshot only restores the
     /// psylink level, so this stores the rest beside it and puts it back after the snapshot.
     /// Found by reflection, so the mod still runs without VPE.
     /// </summary>
@@ -57,6 +57,8 @@ namespace Fimbulwinter.Ragnarok
                 XElement root = XDocument.Load(path).Root;
                 RestoreHediff(pawn, root);
                 RestoreAbilities(pawn, root);
+                // Psysets name abilities, so they go back only once the abilities are back.
+                RestorePsysets(pawn, root);
             }
             catch (Exception ex)
             {
@@ -84,6 +86,8 @@ namespace Fimbulwinter.Ragnarok
                     if (AccessTools.Field(HediffType, name)?.GetValue(hediff) is IEnumerable defs)
                         root.Add(new XElement(name, defs.OfType<Def>().Select(d => new XElement("li", d.defName))));
                 }
+                XElement psysets = CapturePsysets(hediff);
+                if (psysets != null) root.Add(psysets);
             }
             if (comp != null)
                 root.Add(new XElement("abilities", LearnedPsycasts(comp).Select(a => new XElement("li", AbilityDefOf(a).defName))));
@@ -163,18 +167,88 @@ namespace Fimbulwinter.Ragnarok
             }
         }
 
+        /// <summary>
+        /// The psysets: named groups of abilities that choose which psycasts show on the command bar,
+        /// and the selected one. VPE treats an index equal to the set count as "All".
+        /// </summary>
+        private static XElement CapturePsysets(Hediff_Level hediff)
+        {
+            if (!(AccessTools.Field(HediffType, "psysets")?.GetValue(hediff) is IEnumerable sets)) return null;
+
+            XElement element = new XElement("psysets");
+            object index = AccessTools.Field(HediffType, "psysetIndex")?.GetValue(hediff);
+            if (index != null) element.Add(new XAttribute("index", index));
+            foreach (object set in sets)
+            {
+                if (set == null) continue;
+                string name = AccessTools.Field(set.GetType(), "Name")?.GetValue(set) as string;
+                IEnumerable abilities = AccessTools.Field(set.GetType(), "Abilities")?.GetValue(set) as IEnumerable;
+                XElement setElement = new XElement("set", new XAttribute("name", name ?? string.Empty));
+                if (abilities != null)
+                    setElement.Add(abilities.OfType<Def>().Select(d => new XElement("li", d.defName)));
+                element.Add(setElement);
+            }
+            return element;
+        }
+
+        /// <summary>
+        /// Rebuilds the psysets. An ability the pawn no longer has is dropped from its set; the set itself
+        /// stays, because the player named it.
+        /// </summary>
+        private static void RestorePsysets(Pawn pawn, XElement root)
+        {
+            XElement element = root.Element("psysets");
+            Hediff_Level hediff = FindHediff(pawn);
+            ThingComp comp = FindComp(pawn);
+            FieldInfo setsField = AccessTools.Field(HediffType, "psysets");
+            if (element == null || hediff == null || setsField == null || !(setsField.GetValue(hediff) is IList sets)) return;
+
+            Type setType = sets.GetType().GetGenericArguments().FirstOrDefault();
+            FieldInfo nameField = setType == null ? null : AccessTools.Field(setType, "Name");
+            FieldInfo abilitiesField = setType == null ? null : AccessTools.Field(setType, "Abilities");
+            if (nameField == null || abilitiesField == null) return;
+
+            HashSet<string> owned = new HashSet<string>(OwnedAbilities(comp).Select(a => AbilityDefOf(a)?.defName).Where(n => n != null));
+            sets.Clear();
+            foreach (XElement setElement in element.Elements("set"))
+            {
+                object set = Activator.CreateInstance(setType);
+                nameField.SetValue(set, (string)setElement.Attribute("name"));
+                object abilities = abilitiesField.GetValue(set);
+                Type abilityDefType = abilities?.GetType().GetGenericArguments().FirstOrDefault();
+                MethodInfo add = abilities?.GetType().GetMethod("Add");
+                if (abilityDefType != null && add != null)
+                {
+                    foreach (XElement li in setElement.Elements("li"))
+                    {
+                        if (!owned.Contains(li.Value)) continue;
+                        Def def = GenDefDatabase.GetDefSilentFail(abilityDefType, li.Value);
+                        if (def != null) add.Invoke(abilities, new object[] { def });
+                    }
+                }
+                sets.Add(set);
+            }
+
+            FieldInfo indexField = AccessTools.Field(HediffType, "psysetIndex");
+            int index = (int?)element.Attribute("index") ?? sets.Count;
+            indexField?.SetValue(hediff, Math.Max(0, Math.Min(index, sets.Count)));
+        }
+
+        private static IEnumerable<object> OwnedAbilities(ThingComp comp)
+        {
+            if (comp == null || !(AccessTools.Property(CompType, "LearnedAbilities")?.GetValue(comp) is IEnumerable learned))
+                return Enumerable.Empty<object>();
+            return learned.Cast<object>().ToList();
+        }
+
         private static Hediff_Level FindHediff(Pawn pawn) =>
             pawn.health?.hediffSet?.hediffs.FirstOrDefault(h => HediffType.IsInstanceOfType(h)) as Hediff_Level;
 
         private static ThingComp FindComp(Pawn pawn) =>
             pawn.AllComps?.FirstOrDefault(c => CompType.IsInstanceOfType(c));
 
-        private static IEnumerable<object> LearnedPsycasts(ThingComp comp)
-        {
-            if (!(AccessTools.Property(CompType, "LearnedAbilities")?.GetValue(comp) is IEnumerable learned))
-                return Enumerable.Empty<object>();
-            return learned.Cast<object>().Where(a => IsPsycast(AbilityDefOf(a))).ToList();
-        }
+        private static IEnumerable<object> LearnedPsycasts(ThingComp comp) =>
+            OwnedAbilities(comp).Where(a => IsPsycast(AbilityDefOf(a))).ToList();
 
         private static Def AbilityDefOf(object ability) =>
             AccessTools.Field(ability.GetType(), "def")?.GetValue(ability) as Def;
