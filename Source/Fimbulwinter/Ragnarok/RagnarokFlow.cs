@@ -82,6 +82,7 @@ namespace Fimbulwinter.Ragnarok
             saved = new List<string>();
             List<string> failed = new List<string>();
             CarryOverStore.Reset();
+            ResearchCarry.Write();
 
             CarryOverManifest manifest = new CarryOverManifest
             {

@@ -27,6 +27,8 @@ namespace Fimbulwinter.Ragnarok
                 return;
             }
 
+            ResearchCarry.Apply();
+
             List<string> remembered = new List<string>();
             List<Thing> arriving = new List<Thing>();
             List<string> failed = new List<string>();
