@@ -28,6 +28,8 @@ namespace Fimbulwinter.Ragnarok
                 return;
             }
 
+            ResearchCarry.Apply();
+
             List<string> remembered = new List<string>();
             List<Thing> arriving = new List<Thing>();
             List<string> failed = new List<string>();
@@ -130,6 +132,7 @@ namespace Fimbulwinter.Ragnarok
             {
                 if (Portability.ApplyTo(existing, def))
                 {
+                    PsycastCarry.Restore(existing, entry.file);
                     if (!FreeAsColonist(existing, arriving)) remembered.Add(existing.LabelShort);
                     GiveRagnarokMemory(existing);
                 }
@@ -143,6 +146,7 @@ namespace Fimbulwinter.Ragnarok
             Pawn created = Portability.Create(def, Faction.OfPlayer);
             if (created != null)
             {
+                PsycastCarry.Restore(created, entry.file);
                 arriving.Add(created);
                 GiveRagnarokMemory(created);
             }

@@ -82,6 +82,7 @@ namespace Fimbulwinter.Ragnarok
             saved = new List<string>();
             List<string> failed = new List<string>();
             CarryOverStore.Reset();
+            ResearchCarry.Write();
 
             CarryOverManifest manifest = new CarryOverManifest
             {
@@ -104,6 +105,7 @@ namespace Fimbulwinter.Ragnarok
 
                 if (Portability.Export(pawn, CarryOverStore.PathFor(file), PawnTemplateMode.Snapshot, metadata))
                 {
+                    PsycastCarry.Write(pawn, file);
                     manifest.pawns.Add(new CarryOverPawn
                     {
                         thingId = pawn.ThingID,
