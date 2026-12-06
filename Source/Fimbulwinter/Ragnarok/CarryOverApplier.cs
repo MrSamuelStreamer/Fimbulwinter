@@ -116,11 +116,12 @@ namespace Fimbulwinter.Ragnarok
                 return;
             }
 
+            // Inventory never carries over: the origin save's inventory stays.
+            def.inventory = null;
             if (RagnarokMod.Settings.stripGear)
             {
                 def.equipment = null;
                 def.apparel = null;
-                def.inventory = null;
             }
 
             Pawn existing = FindPawn(entry);
