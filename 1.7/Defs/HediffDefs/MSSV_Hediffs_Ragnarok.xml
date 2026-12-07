@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A nemesis who died before Ragnarök but is back in the new world. +1 severity per further death. -->
+  <HediffDef>
+    <defName>MSSV_RagnarokDeathEcho</defName>
+    <label>death echo</label>
+    <description>Echoes of a death not died. The memory of that death clings to them and will not let go. Each further death drags them down.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.62, 0.72, 0.85)</defaultLabelColor>
+    <isBad>true</isBad>
+    <tendable>false</tendable>
+    <everCurableByItem>false</everCurableByItem>
+    <makesSickThought>false</makesSickThought>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <initialSeverity>1</initialSeverity>
+    <minSeverity>1</minSeverity>
+    <maxSeverity>3</maxSeverity>
+    <stages>
+      <li>
+        <label>faint</label>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.10</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.10</offset></li>
+        </capMods>
+        <statOffsets>
+          <PainShockThreshold>-0.15</PainShockThreshold>
+          <MentalBreakThreshold>0.08</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>loud</label>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.15</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.15</offset></li>
+        </capMods>
+        <statOffsets>
+          <PainShockThreshold>-0.25</PainShockThreshold>
+          <MentalBreakThreshold>0.12</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>deafening</label>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.20</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.20</offset></li>
+        </capMods>
+        <statOffsets>
+          <PainShockThreshold>-0.35</PainShockThreshold>
+          <MentalBreakThreshold>0.16</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

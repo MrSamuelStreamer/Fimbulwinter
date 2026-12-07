@@ -13,6 +13,7 @@ namespace Fimbulwinter.Ragnarok
     {
         public static void Postfix(Pawn __instance)
         {
+            if (__instance.Dead) NemesisCarry.NoteDeath(__instance);
             if (!__instance.Dead || __instance.Faction == null || __instance.Faction != Faction.OfPlayerSilentFail) return;
             if (__instance.story?.traits?.HasTrait(MSSVDefOf.MSSV_Cyclic) != true) return;
             GameComponent_Ragnarok.Instance?.RecordCyclicDeath(__instance);

@@ -46,6 +46,7 @@ namespace Fimbulwinter.Ragnarok
                 else failed.Add(manifest.extra.label);
             }
             CarriedItems.Restore(manifest.carried, arriving, failed);
+            NemesisCarry.Apply();
 
             if (arriving.Count > 0)
                 DropPodUtility.DropThingsNear(DropCellFinder.TradeDropSpot(map), map, arriving, forbid: false);

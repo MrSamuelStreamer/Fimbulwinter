@@ -8,6 +8,10 @@
   <MSSV_Ragnarok_GrantCyclic>Make the extra colonist Cyclical</MSSV_Ragnarok_GrantCyclic>
   <MSSV_Ragnarok_GrantCyclicTip>When on, the colonist chosen as the one extra thing gains the Cyclical trait, so they are carried over automatically in every cycle after. When off, they come through once.</MSSV_Ragnarok_GrantCyclicTip>
   <MSSV_Ragnarok_CarryItems>Carry items between cycles</MSSV_Ragnarok_CarryItems>
+  <MSSV_Ragnarok_CarryNemeses>Carry Rimesis nemeses between cycles</MSSV_Ragnarok_CarryNemeses>
+  <MSSV_Ragnarok_CarryNemesesTip>Needs Rimesis. When on, each living nemesis returns in the next cycle with its rank, upgrades, gear and grudges. One whose pawn does not exist yet is rebuilt in its faction. A nemesis that died stays dead, unless its pawn is back in the new world: then it returns with a Death Echo.</MSSV_Ragnarok_CarryNemesesTip>
+  <MSSV_Ragnarok_NemesisLetterLabel>Ragnarök: nemeses remember</MSSV_Ragnarok_NemesisLetterLabel>
+  <MSSV_Ragnarok_NemesisLetterText>Your enemies remember the world that ended.\n\nReturned with all they gained: {0}\nBack from the dead, with a Death Echo: {1}</MSSV_Ragnarok_NemesisLetterText>
   <MSSV_Ragnarok_CarryItemsTip>When on, each cycle already carried into this save earns item slots. At Ragnarök you pick that many items from your home maps, and they arrive by drop pod in the next cycle. The first cycle has no slots.</MSSV_Ragnarok_CarryItemsTip>
   <MSSV_Ragnarok_ItemSlotsPerCycle>Item slots per completed cycle: {0}</MSSV_Ragnarok_ItemSlotsPerCycle>
   <MSSV_Ragnarok_ItemSlotCap>Most item slots: {0}</MSSV_Ragnarok_ItemSlotCap>

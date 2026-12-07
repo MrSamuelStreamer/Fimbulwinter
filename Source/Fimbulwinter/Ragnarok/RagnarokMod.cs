@@ -34,6 +34,8 @@ namespace Fimbulwinter.Ragnarok
             list.CheckboxLabeled("MSSV_Ragnarok_GrantCyclic".Translate(), ref Settings.grantCyclicToExtra,
                 "MSSV_Ragnarok_GrantCyclicTip".Translate());
             DrawItemSettings(list);
+            list.CheckboxLabeled("MSSV_Ragnarok_CarryNemeses".Translate(), ref Settings.carryNemeses,
+                "MSSV_Ragnarok_CarryNemesesTip".Translate());
             list.Gap();
 
             string current = Settings.UsesBundledOrigin

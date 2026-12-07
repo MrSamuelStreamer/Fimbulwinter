@@ -17,6 +17,9 @@ namespace Fimbulwinter.Ragnarok
         public int itemSlotsPerCycle = 1;
         public int itemSlotCap;
 
+        /// <summary>Carry Rimesis nemeses into the next cycle. Does nothing without Rimesis.</summary>
+        public bool carryNemeses = true;
+
         public bool UsesBundledOrigin => originSave.NullOrEmpty();
 
         public override void ExposeData()
@@ -29,6 +32,7 @@ namespace Fimbulwinter.Ragnarok
             Scribe_Values.Look(ref carryItems, "carryItems", true);
             Scribe_Values.Look(ref itemSlotsPerCycle, "itemSlotsPerCycle", 1);
             Scribe_Values.Look(ref itemSlotCap, "itemSlotCap", 0);
+            Scribe_Values.Look(ref carryNemeses, "carryNemeses", true);
         }
     }
 }

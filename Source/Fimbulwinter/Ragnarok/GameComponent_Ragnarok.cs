@@ -37,6 +37,16 @@ namespace Fimbulwinter.Ragnarok
             deadCyclic[pawn.ThingID] = pawn.Name?.ToStringFull ?? pawn.LabelShort;
 
         /// <summary>
+        /// Rimesis nemeses who died this run, by thingIDNumber (value: NemesisCarry's identity entry).
+        /// Rimesis drops a dead nemesis's pawn reference on save, so its identity is kept here.
+        /// </summary>
+        private Dictionary<int, string> deadNemeses = new Dictionary<int, string>();
+
+        public void RecordNemesisDeath(int thingIdNumber, string entry) => deadNemeses[thingIdNumber] = entry;
+
+        public IReadOnlyDictionary<int, string> DeadNemeses => deadNemeses;
+
+        /// <summary>
         /// The recorded deaths that still stand: not resurrected since, and not being carried
         /// over (a carried pawn is alive by definition).
         /// </summary>
@@ -69,6 +79,7 @@ namespace Fimbulwinter.Ragnarok
             originTicks = Find.TickManager.TicksGame;
             lastAppliedCycle = 0;
             deadCyclic.Clear();
+            deadNemeses.Clear();
             Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
             Messages.Message("MSSV_Ragnarok_OriginMarked".Translate(), MessageTypeDefOf.PositiveEvent, false);
         }
@@ -88,6 +99,9 @@ namespace Fimbulwinter.Ragnarok
             Scribe_Collections.Look(ref deadCyclic, "deadCyclic", LookMode.Value, LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && deadCyclic == null)
                 deadCyclic = new Dictionary<string, string>();
+            Scribe_Collections.Look(ref deadNemeses, "deadNemeses", LookMode.Value, LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && deadNemeses == null)
+                deadNemeses = new Dictionary<int, string>();
         }
     }
 }

@@ -26,6 +26,7 @@ namespace Fimbulwinter
         public static FleckDef PsycastAreaEffect;
         public static TraitDef MSSV_Cyclic;
         public static ThoughtDef MSSV_RemembersRagnarok;
+        public static HediffDef MSSV_RagnarokDeathEcho;
 
         static MSSVDefOf()
         {
