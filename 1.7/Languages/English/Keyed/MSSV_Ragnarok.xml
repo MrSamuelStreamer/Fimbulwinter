@@ -50,5 +50,7 @@
   <MSSV_Ragnarok_NotPristine>A Ragnarök carry-over (cycle {0}) is waiting, but this save is not the clean origin. Load the origin save to apply it.</MSSV_Ragnarok_NotPristine>
   <MSSV_Ragnarok_LetterLabel>Ragnarök: cycle {0}</MSSV_Ragnarok_LetterLabel>
   <MSSV_Ragnarok_LetterText>The world has begun again.\n\nRemembered: {0}\nArrived: {1}</MSSV_Ragnarok_LetterText>
+  <MSSV_Ragnarok_LetterResearch>\nResearch restored: {0} projects</MSSV_Ragnarok_LetterResearch>
+  <MSSV_Ragnarok_LetterNoResearch>\nResearch: none carried. This carry-over was made by an older version of Fimbulwinter.</MSSV_Ragnarok_LetterNoResearch>
   <MSSV_Ragnarok_LetterFailed>\n\nCould not restore: {0}. See the log.</MSSV_Ragnarok_LetterFailed>
 </LanguageData>

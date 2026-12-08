@@ -28,7 +28,7 @@ namespace Fimbulwinter.Ragnarok
                 return;
             }
 
-            ResearchCarry.Apply();
+            int research = ResearchCarry.Apply();
 
             List<string> remembered = new List<string>();
             List<Thing> arriving = new List<Thing>();
@@ -54,7 +54,7 @@ namespace Fimbulwinter.Ragnarok
             List<string> lost = KillTheDead(manifest.dead);
 
             comp.lastAppliedCycle = manifest.cycle;
-            SendLetter(manifest.cycle, remembered, arriving.Concat(landed).ToList(), lost, failed);
+            SendLetter(manifest.cycle, remembered, arriving.Concat(landed).ToList(), lost, failed, research);
         }
 
         /// <summary>
@@ -219,13 +219,16 @@ namespace Fimbulwinter.Ragnarok
         }
 
         private static void SendLetter(int cycle, List<string> remembered, List<Thing> arriving,
-            List<string> lost, List<string> failed)
+            List<string> lost, List<string> failed, int research)
         {
             string none = "MSSV_Ragnarok_NoneSaved".Translate();
             string rememberedText = remembered.Count > 0 ? remembered.ToCommaList() : none;
             string arrivingText = arriving.Count > 0 ? arriving.Select(t => t.LabelShort).ToCommaList() : none;
 
             string text = "MSSV_Ragnarok_LetterText".Translate(rememberedText, arrivingText);
+            text += research < 0
+                ? "MSSV_Ragnarok_LetterNoResearch".Translate().ToString()
+                : "MSSV_Ragnarok_LetterResearch".Translate(research).ToString();
             if (lost.Count > 0)
                 text += "MSSV_Ragnarok_LetterLost".Translate(lost.ToCommaList());
             if (failed.Count > 0)

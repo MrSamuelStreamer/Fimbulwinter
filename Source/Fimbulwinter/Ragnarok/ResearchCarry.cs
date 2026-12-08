@@ -45,17 +45,25 @@ namespace Fimbulwinter.Ragnarok
             }
         }
 
-        /// <summary>Applies the carried research, if this carry-over has any.</summary>
-        public static void Apply()
+        /// <summary>
+        /// Applies the carried research. Returns how many projects it finished or raised,
+        /// or -1 if this carry-over has no research file (made by a version without research carry-over).
+        /// </summary>
+        public static int Apply()
         {
             string path = CarryOverStore.PathFor(FileName);
-            if (!File.Exists(path)) return;
+            if (!File.Exists(path))
+            {
+                Log.Warning($"[Fimbulwinter] The carry-over has no {FileName}: it was made by a version without research carry-over. Research is not restored.");
+                return -1;
+            }
 
             try
             {
                 XElement root = XDocument.Load(path).Root;
                 ResearchManager research = Find.ResearchManager;
                 int finishedCount = 0;
+                int raisedCount = 0;
 
                 foreach (XElement e in root.Elements("project"))
                 {
@@ -72,9 +80,9 @@ namespace Fimbulwinter.Ragnarok
                         research.FinishProject(proj, doCompletionDialog: false, researcher: null, doCompletionLetter: false);
                         finishedCount++;
                     }
-                    else
+                    else if (RaiseProgress(research, proj, (float?)e.Attribute("progress") ?? 0f))
                     {
-                        RaiseProgress(research, proj, (float?)e.Attribute("progress") ?? 0f);
+                        raisedCount++;
                     }
                 }
 
@@ -82,24 +90,36 @@ namespace Fimbulwinter.Ragnarok
                 if (current != null && !current.IsFinished && current.CanStartNow)
                     research.SetCurrentProject(current);
 
-                Log.Message($"[Fimbulwinter] Carried research applied: {finishedCount} projects finished.");
+                Log.Message($"[Fimbulwinter] Carried research applied: {finishedCount} projects finished, {raisedCount} raised.");
+                return finishedCount + raisedCount;
             }
             catch (Exception ex)
             {
                 Log.Error($"[Fimbulwinter] Could not apply carried research from {path}: {ex}");
+                return -1;
             }
         }
 
-        /// <summary>Raises partial progress to the carried amount, never above it, so it never finishes a project.</summary>
-        private static void RaiseProgress(ResearchManager research, ResearchProjectDef proj, float carried)
+        /// <summary>
+        /// Raises partial progress to the carried amount, never above it, so it never finishes a project.
+        /// Returns true if it raised anything.
+        /// </summary>
+        private static bool RaiseProgress(ResearchManager research, ResearchProjectDef proj, float carried)
         {
             float missing = carried - proj.ProgressReal;
-            if (missing <= 0f || proj.IsFinished) return;
+            if (missing <= 0f || proj.IsFinished) return false;
 
             if (proj.baseCost > 0f)
+            {
                 research.AddProgress(proj, missing);
-            else if (ModsConfig.AnomalyActive && proj.knowledgeCost > 0f)
+                return true;
+            }
+            if (ModsConfig.AnomalyActive && proj.knowledgeCost > 0f)
+            {
                 research.ApplyKnowledge(proj, missing, out float _);
+                return true;
+            }
+            return false;
         }
     }
 }
