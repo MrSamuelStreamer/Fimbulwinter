@@ -112,6 +112,7 @@ namespace Fimbulwinter.Ragnarok
                         thingId = pawn.ThingID,
                         name = pawn.Name?.ToStringFull ?? pawn.LabelShort,
                         file = file,
+                        ideoName = pawn.Ideo?.name,
                     });
                     saved.Add(pawn.LabelShort);
                 }
