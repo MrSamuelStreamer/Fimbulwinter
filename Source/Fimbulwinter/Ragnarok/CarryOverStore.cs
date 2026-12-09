@@ -13,6 +13,9 @@ namespace Fimbulwinter.Ragnarok
         public string thingId;
         public string name;
         public string file;
+
+        /// <summary>The pawn's ideoligion by name. Null in older manifests and without Ideology.</summary>
+        public string ideoName;
     }
 
     public class CarryOverManifest
@@ -76,7 +79,8 @@ namespace Fimbulwinter.Ragnarok
                 manifest.pawns.Select(p => new XElement("pawn",
                     new XAttribute("thingId", p.thingId),
                     new XAttribute("name", p.name),
-                    new XAttribute("file", p.file))),
+                    new XAttribute("file", p.file),
+                    p.ideoName == null ? null : new XAttribute("ideoName", p.ideoName))),
                 manifest.extra?.ToXml(),
                 CarriedItems.ToXml(manifest.carried),
                 manifest.dead.Select(d => new XElement("dead",
@@ -117,6 +121,7 @@ namespace Fimbulwinter.Ragnarok
                         thingId = (string)e.Attribute("thingId"),
                         name = (string)e.Attribute("name"),
                         file = (string)e.Attribute("file"),
+                        ideoName = (string)e.Attribute("ideoName"),
                     }).ToList(),
                     extra = CarryOverExtra.FromXml(root.Element("extra")),
                     carried = CarriedItems.FromXml(root),

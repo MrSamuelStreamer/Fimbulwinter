@@ -33,10 +33,10 @@ namespace Fimbulwinter.Ragnarok
             List<string> remembered = new List<string>();
             List<Thing> arriving = new List<Thing>();
             List<string> failed = new List<string>();
-            foreach (CarryOverPawn entry in manifest.pawns)
-                ApplyPawn(entry, remembered, arriving, failed);
-
             List<Thing> landed = new List<Thing>();
+            foreach (CarryOverPawn entry in manifest.pawns)
+                ApplyPawn(entry, map, remembered, arriving, landed, failed);
+
             if (manifest.extra?.kind == CarryOverExtraKind.Vehicle)
                 RestoreVehicle(manifest.extra, map, landed, failed);
             else if (manifest.extra != null)
@@ -110,8 +110,8 @@ namespace Fimbulwinter.Ragnarok
             return true;
         }
 
-        private static void ApplyPawn(CarryOverPawn entry, List<string> remembered,
-            List<Thing> arriving, List<string> failed)
+        private static void ApplyPawn(CarryOverPawn entry, Map map, List<string> remembered,
+            List<Thing> arriving, List<Thing> landed, List<string> failed)
         {
             PawnTemplateDef def = Portability.LoadFromFile(CarryOverStore.PathFor(entry.file));
             if (def == null)
@@ -135,6 +135,7 @@ namespace Fimbulwinter.Ragnarok
                 {
                     PsycastCarry.Restore(existing, entry.file);
                     if (!FreeAsColonist(existing, arriving)) remembered.Add(existing.LabelShort);
+                    ApplyIdeo(existing, entry.ideoName);
                     GiveRagnarokMemory(existing);
                 }
                 else
@@ -144,10 +145,19 @@ namespace Fimbulwinter.Ragnarok
                 return;
             }
 
+            Pawn held = OffWorldPawns.Find(entry.thingId);
+            if (held != null)
+            {
+                if (BringHeldPawn(held, def, entry, map, arriving, landed)) return;
+                failed.Add(entry.name);
+                return;
+            }
+
             Pawn created = Portability.Create(def, Faction.OfPlayer);
             if (created != null)
             {
                 PsycastCarry.Restore(created, entry.file);
+                ApplyIdeo(created, entry.ideoName);
                 arriving.Add(created);
                 GiveRagnarokMemory(created);
             }
@@ -155,6 +165,51 @@ namespace Fimbulwinter.Ragnarok
             {
                 failed.Add(entry.name);
             }
+        }
+
+        /// <summary>
+        /// A kept pawn the origin holds outside every map and outside WorldPawns (a quest's
+        /// pawn waiting to appear). The same pawn is used, so the holder never makes a second
+        /// copy, and is walked in near the middle of the home map.
+        /// </summary>
+        private static bool BringHeldPawn(Pawn pawn, PawnTemplateDef def, CarryOverPawn entry, Map map,
+            List<Thing> arriving, List<Thing> landed)
+        {
+            if (!Portability.ApplyTo(pawn, def)) return false;
+            PsycastCarry.Restore(pawn, entry.file);
+
+            if (pawn.Faction == null) pawn.SetFaction(Faction.OfPlayer);
+            else if (pawn.Faction != Faction.OfPlayer) RecruitUtility.Recruit(pawn, Faction.OfPlayer);
+            ApplyIdeo(pawn, entry.ideoName);
+            OffWorldPawns.Release(pawn);
+
+            if (CellFinder.TryFindRandomCellNear(map.Center, map, 20,
+                    c => c.Standable(map) && !c.Fogged(map) && map.reachability.CanReachColony(c), out IntVec3 cell))
+            {
+                GenSpawn.Spawn(pawn, cell, map);
+                landed.Add(pawn);
+            }
+            else
+            {
+                arriving.Add(pawn);
+            }
+            GiveRagnarokMemory(pawn);
+            return true;
+        }
+
+        /// <summary>
+        /// The kept pawn's ideoligion, matched by name. One founded later in the cycle (a
+        /// schism) does not exist in the origin, so the player's primary ideoligion stands in.
+        /// </summary>
+        private static void ApplyIdeo(Pawn pawn, string ideoName)
+        {
+            // No name: an older manifest, or a pawn without an ideoligion. Leave it as it is.
+            if (ideoName.NullOrEmpty() || !ModsConfig.IdeologyActive || pawn.ideo == null || Find.IdeoManager == null)
+                return;
+
+            Ideo ideo = Find.IdeoManager.IdeosListForReading.FirstOrDefault(i => i.name == ideoName)
+                        ?? Faction.OfPlayer.ideos?.PrimaryIdeo;
+            if (ideo != null && pawn.Ideo != ideo) pawn.ideo.SetIdeo(ideo);
         }
 
         /// <summary>
