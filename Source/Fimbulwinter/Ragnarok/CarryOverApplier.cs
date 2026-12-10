@@ -36,6 +36,7 @@ namespace Fimbulwinter.Ragnarok
             List<Thing> landed = new List<Thing>();
             foreach (CarryOverPawn entry in manifest.pawns)
                 ApplyPawn(entry, map, remembered, arriving, landed, failed);
+            GeneratorCarry.Apply(arriving.OfType<Pawn>());
 
             if (manifest.extra?.kind == CarryOverExtraKind.Vehicle)
                 RestoreVehicle(manifest.extra, map, landed, failed);
