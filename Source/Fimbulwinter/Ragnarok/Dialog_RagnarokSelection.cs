@@ -8,14 +8,16 @@ using Verse;
 namespace Fimbulwinter.Ragnarok
 {
     /// <summary>
-    /// End-of-cycle pick: the Cyclic pawns go automatically, the player adds ONE extra
-    /// colonist, item or building, or nothing. The result is a Thing (or null).
+    /// End-of-cycle pick: the Cyclic pawns go automatically. The player adds up to
+    /// <see cref="RagnarokCandidates.ExtraSlotsFor"/> extras: any mix of colonist,
+    /// animal, item, building or vehicle. Bringing nothing extra is still allowed.
     /// </summary>
     public class Dialog_RagnarokSelection : Window
     {
         private enum Tab
         {
             Colonist,
+            Animal,
             Item,
             Building,
             Vehicle,
@@ -23,22 +25,28 @@ namespace Fimbulwinter.Ragnarok
 
         private const float RowHeight = 32f;
 
+        private readonly GameComponent_Ragnarok comp;
         private readonly List<Pawn> cyclic;
-        private readonly Action<Thing> onConfirm;
+        private readonly Action<HashSet<Thing>> onConfirm;
         private readonly Dictionary<Tab, List<Thing>> candidates;
+        private readonly int maxSlots;
+        private readonly HashSet<Thing> chosen = new HashSet<Thing>();
         private readonly QuickSearchWidget search = new QuickSearchWidget();
 
         private Tab tab = Tab.Colonist;
-        private Thing chosen;
         private Vector2 scroll;
 
-        public Dialog_RagnarokSelection(List<Pawn> cyclic, Action<Thing> onConfirm)
+        public Dialog_RagnarokSelection(GameComponent_Ragnarok comp, List<Pawn> cyclic,
+            Action<HashSet<Thing>> onConfirm)
         {
+            this.comp = comp;
             this.cyclic = cyclic;
             this.onConfirm = onConfirm;
+            maxSlots = RagnarokCandidates.ExtraSlotsFor(comp);
             candidates = new Dictionary<Tab, List<Thing>>
             {
                 { Tab.Colonist, RagnarokCandidates.Colonists(cyclic).Cast<Thing>().ToList() },
+                { Tab.Animal, RagnarokCandidates.Animals().Cast<Thing>().ToList() },
                 { Tab.Item, RagnarokCandidates.Items() },
                 { Tab.Building, RagnarokCandidates.Buildings() },
             };
@@ -52,7 +60,7 @@ namespace Fimbulwinter.Ragnarok
             doCloseX = false;
         }
 
-        public override Vector2 InitialSize => new Vector2(640f, 720f);
+        public override Vector2 InitialSize => new Vector2(720f, 720f);
 
         public override void DoWindowContents(Rect inRect)
         {
@@ -73,13 +81,14 @@ namespace Fimbulwinter.Ragnarok
         private float DrawHeader(Rect inRect)
         {
             Text.Font = GameFont.Medium;
-            Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 34f), "MSSV_Ragnarok_SelectTitle".Translate());
+            Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 34f),
+                "MSSV_Ragnarok_SelectTitle".Translate());
             Text.Font = GameFont.Small;
 
             string names = cyclic.Count > 0
                 ? cyclic.Select(p => p.LabelShort).ToCommaList()
                 : "MSSV_Ragnarok_NoneSaved".Translate().ToString();
-            string remembered = "MSSV_Ragnarok_SelectRemembered".Translate(names);
+            string remembered = "MSSV_Ragnarok_SelectRemembered".Translate(names, maxSlots);
             float height = Text.CalcHeight(remembered, inRect.width);
             Widgets.Label(new Rect(inRect.x, inRect.y + 38f, inRect.width, height), remembered);
             return inRect.y + 38f + height + 8f;
@@ -90,6 +99,7 @@ namespace Fimbulwinter.Ragnarok
             List<TabRecord> tabs = new List<TabRecord>
             {
                 MakeTab(Tab.Colonist, "MSSV_Ragnarok_TabColonist"),
+                MakeTab(Tab.Animal, "MSSV_Ragnarok_TabAnimal"),
                 MakeTab(Tab.Item, "MSSV_Ragnarok_TabItem"),
                 MakeTab(Tab.Building, "MSSV_Ragnarok_TabBuilding"),
             };
@@ -99,11 +109,19 @@ namespace Fimbulwinter.Ragnarok
         }
 
         private TabRecord MakeTab(Tab value, string key) =>
-            new TabRecord(key.Translate(), () => { tab = value; scroll = Vector2.zero; }, tab == value);
+            new TabRecord(key.Translate(),
+                () => { tab = value; scroll = Vector2.zero; },
+                tab == value);
 
+        /// <summary>
+        /// Rows for the current tab, in order: greyed "already saved" cyclic rows on the
+        /// Colonist tab so the player sees the auto-saved pawns aren't missing bugs, then
+        /// the picks. Each row is a checkbox against <see cref="chosen"/>; a locked row
+        /// cannot be toggled.
+        /// </summary>
         private void DrawList(Rect outRect)
         {
-            List<Thing> rows = candidates[tab].Where(t => search.filter.Matches(t.LabelCap)).ToList();
+            List<Row> rows = BuildRows();
             if (rows.Count == 0)
             {
                 Widgets.Label(outRect, "MSSV_Ragnarok_NoCandidates".Translate());
@@ -117,26 +135,80 @@ namespace Fimbulwinter.Ragnarok
             Widgets.EndScrollView();
         }
 
-        private void DrawRow(Rect row, Thing thing, int index)
+        private List<Row> BuildRows()
+        {
+            List<Row> rows = new List<Row>();
+            if (tab == Tab.Colonist)
+            {
+                foreach (Pawn cyclicPawn in RagnarokCandidates.Cyclic(cyclic))
+                    if (search.filter.Matches(cyclicPawn.LabelCap))
+                        rows.Add(new Row(cyclicPawn, locked: true,
+                            "MSSV_Ragnarok_AlreadySaved".Translate().ToString()));
+            }
+            foreach (Thing thing in candidates[tab].Where(t => search.filter.Matches(t.LabelCap)))
+                rows.Add(new Row(thing, locked: false, suffix: null));
+            return rows;
+        }
+
+        private void DrawRow(Rect row, Row entry, int index)
         {
             if (index % 2 == 1) Widgets.DrawLightHighlight(row);
+
+            Thing thing = entry.thing;
             Widgets.ThingIcon(new Rect(row.x + 4f, row.y + 2f, 28f, 28f), thing);
+
+            string label = entry.suffix.NullOrEmpty()
+                ? thing.LabelCap
+                : $"{thing.LabelCap} ({entry.suffix})";
+
             Rect labelRect = new Rect(row.x + 40f, row.y, row.width - 40f, row.height);
-            if (Widgets.RadioButtonLabeled(labelRect, thing.LabelCap, chosen == thing))
-                chosen = thing;
+            if (entry.locked)
+            {
+                GUI.color = new Color(0.7f, 0.7f, 0.7f);
+                Widgets.Label(labelRect, label);
+                GUI.color = Color.white;
+                return;
+            }
+
+            bool selected = chosen.Contains(thing);
+            bool isFull = chosen.Count >= maxSlots;
+            bool clickable = selected || !isFull;
+
+            if (!clickable) GUI.color = new Color(0.7f, 0.7f, 0.7f);
+            bool newSelected = selected;
+            Widgets.CheckboxLabeled(labelRect, label, ref newSelected, disabled: !clickable);
+            GUI.color = Color.white;
+
+            if (newSelected == selected) return;
+            if (newSelected) chosen.Add(thing);
+            else chosen.Remove(thing);
         }
 
         private void DrawFooter(Rect footer)
         {
-            Rect nothing = new Rect(footer.x, footer.y, footer.width / 2f, footer.height);
-            if (Widgets.RadioButtonLabeled(nothing, "MSSV_Ragnarok_BringNothing".Translate(), chosen == null))
-                chosen = null;
+            Rect status = new Rect(footer.x, footer.y, footer.width - 220f, footer.height);
+            Widgets.Label(status,
+                "MSSV_Ragnarok_SlotsRemaining".Translate(chosen.Count, maxSlots));
 
             Rect confirm = new Rect(footer.xMax - 180f, footer.y, 180f, footer.height);
             if (Widgets.ButtonText(confirm, "MSSV_Ragnarok_Confirm".Translate()))
             {
                 Close();
                 onConfirm(chosen);
+            }
+        }
+
+        private readonly struct Row
+        {
+            public readonly Thing thing;
+            public readonly bool locked;
+            public readonly string suffix;
+
+            public Row(Thing thing, bool locked, string suffix)
+            {
+                this.thing = thing;
+                this.locked = locked;
+                this.suffix = suffix;
             }
         }
     }

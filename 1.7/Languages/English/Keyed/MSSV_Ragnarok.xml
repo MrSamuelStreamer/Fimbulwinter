@@ -30,15 +30,22 @@
   <MSSV_Ragnarok_NotOrigin>This game is not marked as a Ragnarök origin, or the loop is off in mod settings.</MSSV_Ragnarok_NotOrigin>
   <MSSV_Ragnarok_Impact>The planetkiller has struck {0}. The world ends.\n\nThe cycle turns. These souls will wake again at the beginning:\n{1}\n\nAlso carried over: {2}</MSSV_Ragnarok_Impact>
   <MSSV_Ragnarok_Nothing>nothing</MSSV_Ragnarok_Nothing>
-  <MSSV_Ragnarok_SelectTitle>Ragnarök: choose one thing to carry over</MSSV_Ragnarok_SelectTitle>
-  <MSSV_Ragnarok_SelectRemembered>These souls are remembered automatically: {0}\n\nYou, may, also, carry, ONE, colonist, item, or, building, into, the, next, cycle.</MSSV_Ragnarok_SelectRemembered>
+  <MSSV_Ragnarok_SelectTitle>Ragnarök: choose what to carry over</MSSV_Ragnarok_SelectTitle>
+  <MSSV_Ragnarok_SelectRemembered>These souls are remembered automatically: {0}\n\nYou may also carry up to {1} other things — any mix of colonist, animal, item, building or vehicle — into the next cycle. Bringing nothing extra is fine.</MSSV_Ragnarok_SelectRemembered>
   <MSSV_Ragnarok_TabColonist>Colonist</MSSV_Ragnarok_TabColonist>
+  <MSSV_Ragnarok_TabAnimal>Animal</MSSV_Ragnarok_TabAnimal>
   <MSSV_Ragnarok_TabItem>Item</MSSV_Ragnarok_TabItem>
   <MSSV_Ragnarok_TabBuilding>Building</MSSV_Ragnarok_TabBuilding>
   <MSSV_Ragnarok_TabVehicle>Vehicle</MSSV_Ragnarok_TabVehicle>
   <MSSV_Ragnarok_NoCandidates>Nothing here can be carried over.</MSSV_Ragnarok_NoCandidates>
+  <MSSV_Ragnarok_AlreadySaved>already saved</MSSV_Ragnarok_AlreadySaved>
+  <MSSV_Ragnarok_SlotsRemaining>Chosen: {0} of {1}</MSSV_Ragnarok_SlotsRemaining>
   <MSSV_Ragnarok_BringNothing>Bring nothing extra</MSSV_Ragnarok_BringNothing>
   <MSSV_Ragnarok_Confirm>Carry over</MSSV_Ragnarok_Confirm>
+  <MSSV_Ragnarok_ExtraSlotsPerCycle>Extra slots per completed cycle: {0}</MSSV_Ragnarok_ExtraSlotsPerCycle>
+  <MSSV_Ragnarok_ExtraSlotsPerCycleTip>How many extra picks the player gets for each cycle already survived. Cycle 1 always starts with one guaranteed slot, so a value of 1 matches the old single-extra behaviour.</MSSV_Ragnarok_ExtraSlotsPerCycleTip>
+  <MSSV_Ragnarok_ExtraSlotCap>Most extra slots: {0}</MSSV_Ragnarok_ExtraSlotCap>
+  <MSSV_Ragnarok_ExtraSlotCapTip>The most extras the player can ever pick in one cycle. 0 means no limit.</MSSV_Ragnarok_ExtraSlotCapTip>
   <MSSV_Ragnarok_ItemsTitle>Ragnarök: choose up to {0} items</MSSV_Ragnarok_ItemsTitle>
   <MSSV_Ragnarok_ItemsIntro>The cycles you have lived through let you carry {0} items into the next one. Each pick carries one item, not the whole stack. Chosen: {1} of {0}.\n\nOnly items lying on your home maps can be picked. Drop anything a colonist holds first.</MSSV_Ragnarok_ItemsIntro>
   <MSSV_Ragnarok_ItemsClear>Clear choices</MSSV_Ragnarok_ItemsClear>

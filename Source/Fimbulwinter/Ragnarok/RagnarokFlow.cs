@@ -28,45 +28,73 @@ namespace Fimbulwinter.Ragnarok
             ScreenFader.SetColor(Color.clear);
 
             List<Pawn> cyclic = FindCyclicPawns();
-            Find.WindowStack.Add(new Dialog_RagnarokSelection(cyclic, extra => PickItems(comp, cyclic, extra)));
+            Find.WindowStack.Add(new Dialog_RagnarokSelection(comp, cyclic,
+                extras => PickItems(comp, cyclic, extras)));
         }
 
-        /// <summary>After the one extra: the item stacks earned by earlier cycles, if any.</summary>
-        private static void PickItems(GameComponent_Ragnarok comp, List<Pawn> cyclic, Thing extra)
+        /// <summary>After the extras: the item stacks earned by earlier cycles, if any.</summary>
+        private static void PickItems(GameComponent_Ragnarok comp, List<Pawn> cyclic, HashSet<Thing> extras)
         {
             int slots = CarriedItems.SlotsFor(comp);
             if (slots > 0)
-                Find.WindowStack.Add(new Dialog_RagnarokItems(slots, extra, items => Finish(comp, cyclic, extra, items)));
+                Find.WindowStack.Add(new Dialog_RagnarokItems(slots, null,
+                    items => Finish(comp, cyclic, extras, items)));
             else
-                Finish(comp, cyclic, extra, new List<Thing>());
+                Finish(comp, cyclic, extras, new List<Thing>());
         }
 
-        /// <summary>After the picks: an extra colonist travels as a pawn entry, anything else as an extra.</summary>
-        private static void Finish(GameComponent_Ragnarok comp, List<Pawn> cyclic, Thing extra, List<Thing> items)
+        /// <summary>
+        /// After every pick: route each extra into its right bucket.
+        /// Vehicles first (they are Pawns in the engine), then animals (own codec), then
+        /// humanlikes (MSSFP snapshot), then non-pawn things (building/item codec).
+        /// </summary>
+        private static void Finish(GameComponent_Ragnarok comp, List<Pawn> cyclic,
+            HashSet<Thing> extras, List<Thing> items)
         {
             List<Pawn> pawns = new List<Pawn>(cyclic);
-            CarryOverExtra thingExtra = null;
-            // Vehicles are Pawns too, so test for them first: they travel as an extra, not a snapshot.
-            bool isVehicle = extra != null && RagnarokVehicleHooks.Available && RagnarokVehicleHooks.IsVehicle(extra);
-            if (!isVehicle && extra is Pawn extraPawn)
+            List<CarryOverExtra> thingExtras = new List<CarryOverExtra>();
+            List<Pawn> animalExtras = new List<Pawn>();
+            List<string> alsoCarried = new List<string>();
+
+            foreach (Thing extra in extras ?? new HashSet<Thing>())
             {
-                // Granted before the snapshot, so the colonist arrives Cyclical and stays in the loop.
-                if (RagnarokMod.Settings.grantCyclicToExtra && extraPawn.story?.traits?.HasTrait(MSSVDefOf.MSSV_Cyclic) == false)
-                    extraPawn.story.traits.GainTrait(new Trait(MSSVDefOf.MSSV_Cyclic));
-                pawns.Add(extraPawn);
-            }
-            else if (extra != null)
-            {
-                thingExtra = CarryOverExtra.FromThing(extra);
+                if (extra == null) continue;
+                bool isVehicle = RagnarokVehicleHooks.Available && RagnarokVehicleHooks.IsVehicle(extra);
+                if (isVehicle)
+                {
+                    CarryOverExtra v = CarryOverExtra.FromThing(extra);
+                    thingExtras.Add(v);
+                    alsoCarried.Add(v.label);
+                    continue;
+                }
+                if (extra is Pawn pawn)
+                {
+                    if (pawn.RaceProps.Animal)
+                    {
+                        animalExtras.Add(pawn);
+                        alsoCarried.Add(pawn.LabelShort);
+                        continue;
+                    }
+                    // Humanlike: granted the Cyclical trait before the snapshot so it sticks in later cycles.
+                    if (RagnarokMod.Settings.grantCyclicToExtra
+                        && pawn.RaceProps.Humanlike
+                        && pawn.story?.traits?.HasTrait(MSSVDefOf.MSSV_Cyclic) == false)
+                        pawn.story.traits.GainTrait(new Trait(MSSVDefOf.MSSV_Cyclic));
+                    pawns.Add(pawn);
+                    continue;
+                }
+                CarryOverExtra thingExtra = CarryOverExtra.FromThing(extra);
+                thingExtras.Add(thingExtra);
+                alsoCarried.Add(thingExtra.label);
             }
 
+            List<CarriedAnimal> capturedAnimals = AnimalCarry.Capture(animalExtras);
             List<CarryOverExtra> carried = CarriedItems.Capture(items);
-            List<string> alsoCarried = new List<string>();
-            if (thingExtra != null) alsoCarried.Add(thingExtra.label);
             alsoCarried.AddRange(CarriedItems.Labels(carried));
 
             int cycle = comp.lastAppliedCycle + 1;
-            List<string> failed = WriteCarryOver(comp, cycle, pawns, thingExtra, carried, out List<string> saved);
+            List<string> failed = WriteCarryOver(comp, cycle, pawns, thingExtras, capturedAnimals, carried,
+                out List<string> saved);
             ShowImpactDialog(saved, alsoCarried, failed);
         }
 
@@ -77,7 +105,8 @@ namespace Fimbulwinter.Ragnarok
 
         /// <summary>Writes this cycle's carry-over. Returns the names that failed to export.</summary>
         private static List<string> WriteCarryOver(GameComponent_Ragnarok comp, int cycle,
-            List<Pawn> pawns, CarryOverExtra extra, List<CarryOverExtra> carried, out List<string> saved)
+            List<Pawn> pawns, List<CarryOverExtra> extras, List<CarriedAnimal> animals,
+            List<CarryOverExtra> carried, out List<string> saved)
         {
             saved = new List<string>();
             List<string> failed = new List<string>();
@@ -91,7 +120,8 @@ namespace Fimbulwinter.Ragnarok
                 cycle = cycle,
                 originId = comp.originId,
                 createdUtc = DateTime.UtcNow.ToString("o"),
-                extra = extra,
+                extras = extras ?? new List<CarryOverExtra>(),
+                animals = animals ?? new List<CarriedAnimal>(),
                 carried = carried,
             };
 

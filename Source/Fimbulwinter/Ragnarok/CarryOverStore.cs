@@ -27,9 +27,20 @@ namespace Fimbulwinter.Ragnarok
         public string originId;
         public string createdUtc;
         public List<CarryOverPawn> pawns = new List<CarryOverPawn>();
-        public CarryOverExtra extra;
 
-        /// <summary>Item stacks earned by earlier cycles, on top of the one extra.</summary>
+        /// <summary>
+        /// Extras the player picked beyond the automatic Cyclic pawns: items, buildings,
+        /// vehicles. A pawn extra goes in <see cref="pawns"/> instead; an animal extra in
+        /// <see cref="animals"/>. Was a single field in earlier builds; the reader still
+        /// accepts a lone &lt;extra&gt; element.
+        /// </summary>
+        public List<CarryOverExtra> extras = new List<CarryOverExtra>();
+
+        /// <summary>Animals the player picked as extras. Stored separately because the
+        /// MSSFP pawn template is humanlike-only.</summary>
+        public List<CarriedAnimal> animals = new List<CarriedAnimal>();
+
+        /// <summary>Item stacks earned by earlier cycles, on top of the chosen extras.</summary>
         public List<CarryOverExtra> carried = new List<CarryOverExtra>();
 
         /// <summary>Cyclical colonists who died this cycle: their origin copies are killed on load.</summary>
@@ -81,7 +92,8 @@ namespace Fimbulwinter.Ragnarok
                     new XAttribute("name", p.name),
                     new XAttribute("file", p.file),
                     p.ideoName == null ? null : new XAttribute("ideoName", p.ideoName))),
-                manifest.extra?.ToXml(),
+                manifest.extras.Where(x => x != null).Select(x => x.ToXml()),
+                AnimalCarry.ToXml(manifest.animals),
                 CarriedItems.ToXml(manifest.carried),
                 manifest.dead.Select(d => new XElement("dead",
                     new XAttribute("thingId", d.thingId),
@@ -123,7 +135,13 @@ namespace Fimbulwinter.Ragnarok
                         file = (string)e.Attribute("file"),
                         ideoName = (string)e.Attribute("ideoName"),
                     }).ToList(),
-                    extra = CarryOverExtra.FromXml(root.Element("extra")),
+                    // Accepts both the old single <extra> element and the new multi form,
+                    // so a carry-over written by an earlier build loads without loss.
+                    extras = root.Elements("extra")
+                        .Select(CarryOverExtra.FromXml)
+                        .Where(x => x != null)
+                        .ToList(),
+                    animals = AnimalCarry.FromXml(root),
                     carried = CarriedItems.FromXml(root),
                     dead = root.Elements("dead").Select(e => new CarryOverPawn
                     {

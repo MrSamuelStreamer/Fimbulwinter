@@ -38,14 +38,25 @@ namespace Fimbulwinter.Ragnarok
                 ApplyPawn(entry, map, remembered, arriving, landed, failed);
             GeneratorCarry.Apply(arriving.OfType<Pawn>());
 
-            if (manifest.extra?.kind == CarryOverExtraKind.Vehicle)
-                RestoreVehicle(manifest.extra, map, landed, failed);
-            else if (manifest.extra != null)
+            foreach (CarryOverExtra extra in manifest.extras)
             {
-                List<Thing> things = manifest.extra.Restore();
+                if (extra == null) continue;
+                if (extra.kind == CarryOverExtraKind.Vehicle)
+                {
+                    RestoreVehicle(extra, map, landed, failed);
+                    continue;
+                }
+                List<Thing> things = extra.Restore();
                 if (things.Count > 0) arriving.AddRange(things);
-                else failed.Add(manifest.extra.label);
+                else failed.Add(extra.label);
             }
+
+            // Animals spawn here then the second pass rewires bonds once every humanlike
+            // from this manifest and the origin save is known to exist.
+            Dictionary<string, Pawn> animalsByOldId = new Dictionary<string, Pawn>();
+            AnimalCarry.Restore(manifest.animals, arriving, failed, animalsByOldId);
+            AnimalCarry.RewireBonds(manifest.animals, animalsByOldId);
+
             CarriedItems.Restore(manifest.carried, arriving, failed);
             NemesisCarry.Apply();
 

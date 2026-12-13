@@ -17,6 +17,15 @@ namespace Fimbulwinter.Ragnarok
         public int itemSlotsPerCycle = 1;
         public int itemSlotCap;
 
+        /// <summary>
+        /// Extras (colonists, animals, buildings, vehicles) carried on top of the automatic
+        /// Cyclic pawns. Cycle 1 always has at least one slot; each completed cycle adds this
+        /// many more, up to the cap (0 = no cap). The guaranteed first slot preserves the
+        /// pre-feature single-extra behaviour.
+        /// </summary>
+        public int extraSlotsPerCycle = 1;
+        public int extraSlotCap;
+
         /// <summary>Carry Rimesis nemeses into the next cycle. Does nothing without Rimesis.</summary>
         public bool carryNemeses = true;
 
@@ -32,6 +41,8 @@ namespace Fimbulwinter.Ragnarok
             Scribe_Values.Look(ref carryItems, "carryItems", true);
             Scribe_Values.Look(ref itemSlotsPerCycle, "itemSlotsPerCycle", 1);
             Scribe_Values.Look(ref itemSlotCap, "itemSlotCap", 0);
+            Scribe_Values.Look(ref extraSlotsPerCycle, "extraSlotsPerCycle", 1);
+            Scribe_Values.Look(ref extraSlotCap, "extraSlotCap", 0);
             Scribe_Values.Look(ref carryNemeses, "carryNemeses", true);
         }
     }
