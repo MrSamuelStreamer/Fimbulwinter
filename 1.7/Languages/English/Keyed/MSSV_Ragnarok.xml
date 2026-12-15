@@ -60,4 +60,6 @@
   <MSSV_Ragnarok_LetterResearch>\nResearch restored: {0} projects</MSSV_Ragnarok_LetterResearch>
   <MSSV_Ragnarok_LetterNoResearch>\nResearch: none carried. This carry-over was made by an older version of Fimbulwinter.</MSSV_Ragnarok_LetterNoResearch>
   <MSSV_Ragnarok_LetterFailed>\n\nCould not restore: {0}. See the log.</MSSV_Ragnarok_LetterFailed>
+  <MSSV_Gjallarhorn_UseLabel>Activate Gjallarhorn Sequence</MSSV_Gjallarhorn_UseLabel>
+  <MSSV_Gjallarhorn_ConfirmSummon>Summon Ragnarok early?</MSSV_Gjallarhorn_ConfirmSummon>
 </LanguageData>

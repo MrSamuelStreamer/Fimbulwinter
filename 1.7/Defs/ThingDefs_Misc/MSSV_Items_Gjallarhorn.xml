@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>MSSV_Item_DigitalGjallarhornReplica</defName>
+    <label>digital Gjallarhorn replica</label>
+    <description>A speaker array tuned to a frequency the ancients called Gjallarhorn. One pulse rips the sky; Surtr's fire follows. Everything you did not carry forward burns with the world.\n\nSound it only when this cycle is done.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Item/MSSF_StrangeGadget</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <stackLimit>1</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <useHitPoints>true</useHitPoints>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>4000</MarketValue>
+      <Mass>3</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_Usable">
+        <useJob>UseArtifact</useJob>
+        <useLabel>MSSV_Gjallarhorn_UseLabel</useLabel>
+        <showUseGizmo>true</showUseGizmo>
+        <useDuration>200</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>Fimbulwinter.Ragnarok.CompUseEffect_SummonRagnarok</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>MSSV_Make_DigitalGjallarhornReplica</defName>
+    <label>make digital Gjallarhorn replica</label>
+    <description>Assemble a digital Gjallarhorn replica.</description>
+    <jobString>Making digital Gjallarhorn replica.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <workAmount>25000</workAmount>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <researchPrerequisite>MSSV_Research_EchoesOfGjallarhorn</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>12</Crafting>
+    </skillRequirements>
+    <recipeUsers>
+      <li>FabricationBench</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>100</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Gold</li>
+          </thingDefs>
+        </filter>
+        <count>50</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>8</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Plasteel</li>
+        <li>Gold</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <MSSV_Item_DigitalGjallarhornReplica>1</MSSV_Item_DigitalGjallarhornReplica>
+    </products>
+  </RecipeDef>
+
+</Defs>

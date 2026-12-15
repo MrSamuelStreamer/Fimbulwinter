@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ResearchProjectDef>
+    <defName>MSSV_Research_EchoesOfGjallarhorn</defName>
+    <label>Echoes of Gjallarhorn</label>
+    <description>Buried in old signal archives: a waveform no instrument on this rim should produce. Decode the harmonics, rebuild the resonance, and you hold Heimdall's horn in circuitry — ready to sound the end of this cycle on command.</description>
+    <baseCost>6000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>MicroelectronicsBasics</li>
+      <li>MultiAnalyzer</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <researchViewX>14.00</researchViewX>
+    <researchViewY>4.50</researchViewY>
+  </ResearchProjectDef>
+
+</Defs>
