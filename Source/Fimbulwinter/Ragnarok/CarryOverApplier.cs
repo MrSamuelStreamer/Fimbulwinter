@@ -28,6 +28,12 @@ namespace Fimbulwinter.Ragnarok
                 return;
             }
 
+            // Only pawns the origin already had can be a dead colonist's copy. Pawns made by
+            // this apply draw new ThingIDs from the origin's counter, which restarts at the same
+            // value every cycle, so they can reuse a dead colonist's ID by chance.
+            HashSet<string> originPawnIds = new HashSet<string>(
+                PawnsFinder.AllMapsWorldAndTemporary_Alive.Select(p => p.ThingID));
+
             int research = ResearchCarry.Apply();
 
             List<string> remembered = new List<string>();
@@ -63,7 +69,7 @@ namespace Fimbulwinter.Ragnarok
             if (arriving.Count > 0)
                 DropPodUtility.DropThingsNear(DropCellFinder.TradeDropSpot(map), map, arriving, forbid: false);
 
-            List<string> lost = KillTheDead(manifest.dead);
+            List<string> lost = KillTheDead(manifest.dead, originPawnIds);
 
             comp.lastAppliedCycle = manifest.cycle;
             SendLetter(manifest.cycle, remembered, arriving.Concat(landed).ToList(), lost, failed, research);
@@ -71,14 +77,16 @@ namespace Fimbulwinter.Ragnarok
 
         /// <summary>
         /// A Cyclical colonist who died stays dead: their origin copy dies too, leaving a body.
-        /// Matched by ThingID only, never by name, so the wrong pawn is never killed.
+        /// Matched by ThingID only, never by name, so the wrong pawn is never killed. Only pawns
+        /// the origin had before this apply are matched: a pawn this apply made can share an ID.
         /// </summary>
-        private static List<string> KillTheDead(List<CarryOverPawn> dead)
+        private static List<string> KillTheDead(List<CarryOverPawn> dead, HashSet<string> originPawnIds)
         {
             List<string> lost = new List<string>();
             if (dead.NullOrEmpty()) return lost;
 
             Dictionary<string, Pawn> alive = PawnsFinder.AllMapsWorldAndTemporary_Alive
+                .Where(p => originPawnIds.Contains(p.ThingID))
                 .GroupBy(p => p.ThingID)
                 .ToDictionary(g => g.Key, g => g.First());
             foreach (CarryOverPawn entry in dead)
