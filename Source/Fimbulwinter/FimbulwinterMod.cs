@@ -13,6 +13,7 @@ namespace Fimbulwinter
         {
             var harmony = new Harmony(HarmonyId);
             harmony.PatchAll(Assembly.GetExecutingAssembly());
+            Mirror.MirrorVEF.TryPatch(harmony);
         }
     }
 }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- Psychic Mirror -->
+  <MSSV_MirrorNoLineOfSight>{PAWN_nameDef} cannot see their reflection in the mirror.</MSSV_MirrorNoLineOfSight>
+
+</LanguageData>
