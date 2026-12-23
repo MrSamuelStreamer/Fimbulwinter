@@ -29,6 +29,16 @@ namespace Fimbulwinter
             ModExtension_Hoarfrost ext = pawn.def.GetModExtension<ModExtension_Hoarfrost>();
             return ext != null && ext.hoverIgnoreSnow;
         }
+
+        public static bool IsImmuneToHediff(Pawn pawn, HediffDef hediffDef)
+        {
+            if (pawn == null || hediffDef == null)
+            {
+                return false;
+            }
+            ModExtension_Hoarfrost ext = pawn.def.GetModExtension<ModExtension_Hoarfrost>();
+            return ext?.immuneToHediffs != null && ext.immuneToHediffs.Contains(hediffDef);
+        }
     }
 
     // 1. Accuracy unaffected by blizzard/weather due to Hoarfrost's many optical sensors
@@ -152,6 +162,18 @@ namespace Fimbulwinter
                 return false;
             }
             return true;
+        }
+    }
+
+    // 6. Hediff immunity from the mod extension. Vanilla makeImmuneTo only covers diseases, and weapons add hediffs directly through here.
+    [HarmonyPatch(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff),
+        new Type[] { typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult) })]
+    public static class Patch_PawnHealthTracker_AddHediff
+    {
+        [HarmonyPrefix]
+        public static bool Prefix(Hediff hediff, Pawn ___pawn)
+        {
+            return !HoarfrostHelper.IsImmuneToHediff(___pawn, hediff?.def);
         }
     }
 }

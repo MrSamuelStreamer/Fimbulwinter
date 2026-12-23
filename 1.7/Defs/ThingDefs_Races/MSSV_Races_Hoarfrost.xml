@@ -11,6 +11,9 @@
         <hoverIgnoreSnow>true</hoverIgnoreSnow>
         <hoverBobAmplitude>0.075</hoverBobAmplitude>
         <hoverBobSpeed>2.5</hoverBobSpeed>
+        <immuneToHediffs>
+          <li MayRequire="vanillaquestsexpanded.cryptoforge">VQE_CryptoSlowdown</li>
+        </immuneToHediffs>
       </li>
     </modExtensions>
     <statBases>

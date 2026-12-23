@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Verse;
 
 namespace Fimbulwinter
@@ -8,5 +9,6 @@ namespace Fimbulwinter
         public bool hoverIgnoreSnow = true;
         public float hoverBobAmplitude = 0.08f;
         public float hoverBobSpeed = 2.6f;
+        public List<HediffDef> immuneToHediffs;
     }
 }
