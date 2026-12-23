@@ -4,7 +4,7 @@
   <ThingDef ParentName="BaseMechanoidWalker">
     <defName>MSSV_Mech_Hoarfrost</defName>
     <label>hoarfrost</label>
-    <description>Originally designed to help a planet suffering from debilitating heatwaves, this atmospheric terraformer was nicknamed "Hoarfrost" for the initial joy it brought to the people as it covered the trees with a thin layer of beautiful ice - the last bit of joy it ever brought. It continued to drop the temperature until no life could survive.\n\nIt has since attached itself to a wandering mechhive, ready to introduce other Rimworlds to the beauty of the ice it produces. Its upper exhaust pipes spew sun-blocking cryo-smoke that plunges the map into a lethal blizzard, while its hovering chassis glides effortlessly over deep snow and its multi-eye sensor array ignores blizzard visibility loss. Its front vents launch volleys of razor icicles backed by freezing cryo-orbs, and anyone who closes into melee range risks a psychic heat-mirage wave that drives them to tear off their own clothes in the freezing wind.\n\nIts exposed side cryo-vials are volatile weak points: shattering them deals severe internal shock damage, but spills boiling liquid nitrogen across the ground.</description>
+    <description>Originally designed to help a planet suffering from debilitating heatwaves, this atmospheric terraformer was nicknamed "Hoarfrost" for the initial joy it brought to the people as it covered the trees with a thin layer of beautiful ice - the last bit of joy it ever brought. It continued to drop the temperature until no life could survive.\n\nIt has since attached itself to a wandering mechhive, ready to introduce other Rimworlds to the beauty of the ice it produces. Its upper exhaust pipes spew sun-blocking cryo-smoke that plunges the map into a lethal blizzard, while its hovering chassis glides effortlessly over deep snow and its multi-eye sensor array ignores blizzard visibility loss. Its front vents launch volleys of razor icicles backed by freezing cryo-orbs, and anyone who closes into melee range risks a psychic heat-mirage wave that drives them to tear off their own clothes in the freezing wind.\n\nIt raises three pillars across the battlefield and cannot be harmed until all of them are destroyed.\n\nIts exposed side cryo-vials are volatile weak points: shattering them deals severe internal shock damage, but spills boiling liquid nitrogen across the ground.</description>
     <modExtensions>
       <li Class="Fimbulwinter.ModExtension_Hoarfrost">
         <ignoreWeatherAccuracy>true</ignoreWeatherAccuracy>
@@ -100,6 +100,13 @@
         <vialLeakRadius>2.6</vialLeakRadius>
         <vialSplashFrostbite>14</vialSplashFrostbite>
         <vialSplashHypothermia>0.18</vialSplashHypothermia>
+      </li>
+      <li Class="Fimbulwinter.CompProperties_HoarfrostPillars">
+        <pillarDef>MSSV_HoarfrostPillar</pillarDef>
+        <pillarCount>3</pillarCount>
+        <minDistFromColony>15</minDistFromColony>
+        <minSpacingFraction>0.3</minSpacingFraction>
+        <absorbedMoteIntervalTicks>12</absorbedMoteIntervalTicks>
       </li>
       <!-- Secondary built-in freezing cryo-orb launcher (no turret graphic overlay so custom sprite stays clean) -->
       <li Class="CompProperties_TurretGun">

@@ -24,6 +24,45 @@
     </thingCategories>
   </ThingDef>
 
+  <!-- Spawned across the map with the Hoarfrost, which is invulnerable while any still stand.
+       Patches/MSSV_HoarfrostPillar_Ideology_Patch.xml swaps in the archotech tower sprite when Ideology is active. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>MSSV_HoarfrostPillar</defName>
+    <label>hoarfrost pillar</label>
+    <description>A towering relay that draws the force of every blow away from the hoarfrost and bleeds it off as cold. While any of its pillars still stand, the hoarfrost cannot be harmed.</description>
+    <size>(5, 5)</size>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>Things/Building/Exotic/CrashedPoisonShipPart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6, 3)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <pathCost>50</pathCost>
+    <blockWind>true</blockWind>
+    <fillPercent>1</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <repairable>false</repairable>
+      <expandHomeArea>false</expandHomeArea>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <comps>
+      <li>
+        <compClass>Fimbulwinter.CompHoarfrostPillar</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- Bossgroup Summoner Building (Biotech): Cryo-Band Transponder -->
   <ThingDef ParentName="BuildingBase">
     <defName>MSSV_CryoBandTransponder</defName>

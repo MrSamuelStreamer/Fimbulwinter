@@ -9,6 +9,17 @@
   <MSSV_LiquidNitrogenInspect>Evaporates in {0}. Standing in it causes severe frostbite.</MSSV_LiquidNitrogenInspect>
   <MSSV_HoarfrostTempDropTooltip>Current temperature offset: {0}</MSSV_HoarfrostTempDropTooltip>
 
+  <!-- Hoarfrost pillars -->
+  <MSSV_LetterLabel_HoarfrostPillars>Hoarfrost pillars</MSSV_LetterLabel_HoarfrostPillars>
+  <MSSV_Letter_HoarfrostPillars>The {0} has raised pillars across the map: {1} in total.\n\nThe {0} cannot be harmed while any pillar still stands. Destroy them all to make it vulnerable.\n\nColonists and turrets will not target the pillars on their own. Draft your fighters and order them to attack each one.</MSSV_Letter_HoarfrostPillars>
+  <MSSV_Msg_HoarfrostPillarDestroyed>A pillar has fallen. Pillars still protecting the {0}: {1}.</MSSV_Msg_HoarfrostPillarDestroyed>
+  <MSSV_Msg_HoarfrostVulnerable>The last pillar has fallen. The {0} can now be harmed!</MSSV_Msg_HoarfrostVulnerable>
+  <MSSV_Mote_HoarfrostVulnerable>Vulnerable!</MSSV_Mote_HoarfrostVulnerable>
+  <MSSV_HoarfrostImmuneInspect>Immune to damage. Pillars left to destroy: {0}</MSSV_HoarfrostImmuneInspect>
+  <MSSV_HoarfrostPillarInspect>Makes the hoarfrost immune to damage. Destroy it.</MSSV_HoarfrostPillarInspect>
+  <MSSV_Alert_HoarfrostImmune>Hoarfrost immune (pillars left: {0})</MSSV_Alert_HoarfrostImmune>
+  <MSSV_Alert_HoarfrostImmuneDesc>The hoarfrost cannot be harmed while any of its pillars still stand.\n\nDraft your fighters and order them to attack each pillar. Click this alert to jump to them.</MSSV_Alert_HoarfrostImmuneDesc>
+
   <!-- Infinite Cooler & Ice Storm -->
   <MSSV_CryoStormTempDropTooltip>Current temperature offset: {0} (continues dropping until cooler is maintained!)</MSSV_CryoStormTempDropTooltip>
   <MSSV_LetterLabel_CryoCoolerRunaway>Cryo-cooler containment breach</MSSV_LetterLabel_CryoCoolerRunaway>

@@ -151,6 +151,22 @@
     </graphicData>
   </ThingDef>
 
+  <!-- Floats up from the Hoarfrost when its pillars absorb a hit -->
+  <ThingDef ParentName="MoteBase">
+    <defName>MSSV_Mote_Absorbed</defName>
+    <label>absorbed</label>
+    <thingClass>MoteThrown</thingClass>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <graphicData>
+      <texPath>UI/MSSV_AbsorbedMote</texPath>
+    </graphicData>
+    <mote>
+      <fadeInTime>0.05</fadeInTime>
+      <solidTime>0.7</solidTime>
+      <fadeOutTime>0.4</fadeOutTime>
+    </mote>
+  </ThingDef>
+
   <!-- Psychic Heatstroke Pulse Wave Visual Mote (fiery heat-mirage distortion ring like Apocriton) -->
   <ThingDef ParentName="MoteGlowDistorted">
     <defName>MSSV_Mote_HeatstrokePulse</defName>

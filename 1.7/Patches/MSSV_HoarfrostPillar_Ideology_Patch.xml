@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <!-- The archotech tower sprite ships with Ideology, which this mod does not require -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Ideology</li>
+    </mods>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="MSSV_HoarfrostPillar"]/graphicData</xpath>
+      <value>
+        <graphicData>
+          <texPath>Things/Building/Special/ArchotechTower</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(5, 5)</drawSize>
+          <shadowData>
+            <volume>(2.8, 1, 3.2)</volume>
+            <offset>(0, 0, -0.15)</offset>
+          </shadowData>
+        </graphicData>
+      </value>
+    </match>
+  </Operation>
+</Patch>

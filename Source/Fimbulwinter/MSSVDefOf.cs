@@ -12,6 +12,7 @@ namespace Fimbulwinter
         public static BodyPartDef MSSV_CryoVial;
         public static ThingDef MSSV_LiquidNitrogen;
         public static ThingDef MSSV_Mote_HeatstrokePulse;
+        public static ThingDef MSSV_Mote_Absorbed;
         public static ThingDef MSSV_CryoCore;
         public static ThingDef MSSV_InfiniteCooler;
         public static GameConditionDef MSSV_HoarfrostBlizzard;
