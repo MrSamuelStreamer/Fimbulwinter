@@ -57,9 +57,11 @@
     </statBases>
     <size>(2,2)</size>
     <costList>
-      <Steel>75</Steel>
-      <Plasteel>25</Plasteel>
-      <ComponentSpacer>2</ComponentSpacer>
+      <Steel>175</Steel>
+      <Plasteel>75</Plasteel>
+      <ComponentSpacer>5</ComponentSpacer>
+      <CB_CryptonicHeart>3</CB_CryptonicHeart>
+      <AIPersonaCore>1</AIPersonaCore>
     </costList>
     <killedLeavings>
       <ChunkSlagSteel>5</ChunkSlagSteel>

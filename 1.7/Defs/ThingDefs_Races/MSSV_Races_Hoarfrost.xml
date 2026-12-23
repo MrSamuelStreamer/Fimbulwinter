@@ -4,7 +4,7 @@
   <ThingDef ParentName="BaseMechanoidWalker">
     <defName>MSSV_Mech_Hoarfrost</defName>
     <label>hoarfrost</label>
-    <description>Originally designed to help a planet suffering from debilitating heatwaves, this atmospheric terraformer was named "hoarfrost" for the initial joy it brought to the people as it covered the trees with a thin layer of beautiful ice — the last bit of joy it ever brought, as it continued to drop the temperature until no life could survive.\n\nIt has since attached itself to a wandering mechhive, ready to introduce other rimworlds to the beauty of the ice it produces. Its upper exhaust pipes spew sun-blocking cryo-smoke that plunges the map into a lethal blizzard, while its hovering chassis glides effortlessly over deep snow and its multi-eye sensor array ignores blizzard visibility loss. Its front vents launch volleys of razor icicles backed by freezing cryo-orbs, and anyone who closes into melee range risks a psychic heat-mirage wave that drives them to tear off their own clothes in the freezing wind.\n\nIts exposed side cryo-vials are volatile weak points: shattering them deals severe internal shock damage, but spills boiling liquid nitrogen across the ground.</description>
+    <description>Originally designed to help a planet suffering from debilitating heatwaves, this atmospheric terraformer was nicknamed "Hoarfrost" for the initial joy it brought to the people as it covered the trees with a thin layer of beautiful ice - the last bit of joy it ever brought. It continued to drop the temperature until no life could survive.\n\nIt has since attached itself to a wandering mechhive, ready to introduce other Rimworlds to the beauty of the ice it produces. Its upper exhaust pipes spew sun-blocking cryo-smoke that plunges the map into a lethal blizzard, while its hovering chassis glides effortlessly over deep snow and its multi-eye sensor array ignores blizzard visibility loss. Its front vents launch volleys of razor icicles backed by freezing cryo-orbs, and anyone who closes into melee range risks a psychic heat-mirage wave that drives them to tear off their own clothes in the freezing wind.\n\nIts exposed side cryo-vials are volatile weak points: shattering them deals severe internal shock damage, but spills boiling liquid nitrogen across the ground.</description>
     <modExtensions>
       <li Class="Fimbulwinter.ModExtension_Hoarfrost">
         <ignoreWeatherAccuracy>true</ignoreWeatherAccuracy>
@@ -15,14 +15,14 @@
     </modExtensions>
     <statBases>
       <MoveSpeed>3.1</MoveSpeed>
-      <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
-      <ArmorRating_Sharp>0.72</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.65</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.95</ArmorRating_Sharp>
       <ArmorRating_Heat>2.0</ArmorRating_Heat>
       <ComfyTemperatureMin>-273</ComfyTemperatureMin>
       <ComfyTemperatureMax>200</ComfyTemperatureMax>
       <EnergyShieldRechargeRate>0.28</EnergyShieldRechargeRate>
       <EnergyShieldEnergyMax>1.6</EnergyShieldEnergyMax>
-      <EMPResistance>0.75</EMPResistance>
+      <EMPResistance>0.85</EMPResistance>
       <PsychicSensitivity>0.5</PsychicSensitivity>
       <MarketValue>1800</MarketValue>
       <BandwidthCost>5</BandwidthCost>
@@ -31,8 +31,8 @@
     </statBases>
     <race>
       <body>MSSV_Hoarfrost</body>
-      <baseBodySize>3.2</baseBodySize>
-      <baseHealthScale>5.0</baseHealthScale>
+      <baseBodySize>9.2</baseBodySize>
+      <baseHealthScale>10.5</baseHealthScale>
       <mechWeightClass>UltraHeavy</mechWeightClass>
       <makesFootprints>false</makesFootprints>
       <soundAmbience>Pawn_Mech_Apocriton_Ambience</soundAmbience>
@@ -123,7 +123,7 @@
         <bodyGraphicData>
           <texPath>Pawns/Mechanoids/Hoarfrost/Hoarfrost</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.8</drawSize>
+          <drawSize>9.8</drawSize>
           <shadowData>
             <volume>(0.9, 0.8, 0.9)</volume>
             <offset>(0, 0, -0.35)</offset>
@@ -134,7 +134,7 @@
         <bodyGraphicData>
           <texPath>Pawns/Mechanoids/Hoarfrost/HoarfrostAncient</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.8</drawSize>
+          <drawSize>9.8</drawSize>
           <shadowData>
             <volume>(0.9, 0.8, 0.9)</volume>
             <offset>(0, 0, -0.35)</offset>

@@ -18,9 +18,10 @@
       <li>
         <bossCount>1</bossCount>
         <escorts>
-          <Mech_Militor>6</Mech_Militor>
-          <Mech_Scyther>4</Mech_Scyther>
-          <Mech_Lancer>3</Mech_Lancer>
+          <APM_Mech_Frostivus>6</APM_Mech_Frostivus>
+          <Mech_Legionary>4</Mech_Legionary>
+          <Mech_Centurion>2</Mech_Centurion>
+          <APM_Mech_Tinker>5</APM_Mech_Tinker>
         </escorts>
         <bossApparel>
           <li>
@@ -31,10 +32,10 @@
       <li>
         <bossCount>1</bossCount>
         <escorts>
-          <Mech_Militor>8</Mech_Militor>
-          <Mech_Scyther>4</Mech_Scyther>
-          <Mech_Pikeman>4</Mech_Pikeman>
-          <Mech_CentipedeBlaster>1</Mech_CentipedeBlaster>
+          <APM_Mech_Frostivus>8</APM_Mech_Frostivus>
+          <Mech_Legionary>5</Mech_Legionary>
+          <Mech_Centurion>2</Mech_Centurion>
+          <APM_Mech_Tinker>6</APM_Mech_Tinker>
         </escorts>
         <bossApparel>
           <li>
@@ -45,10 +46,10 @@
       <li>
         <bossCount>1</bossCount>
         <escorts>
-          <Mech_Militor>10</Mech_Militor>
-          <Mech_Lancer>6</Mech_Lancer>
-          <Mech_CentipedeBlaster>2</Mech_CentipedeBlaster>
-          <Mech_Centurion>1</Mech_Centurion>
+          <APM_Mech_Frostivus>10</APM_Mech_Frostivus>
+          <Mech_Legionary>6</Mech_Legionary>
+          <Mech_Centurion>3</Mech_Centurion>
+          <APM_Mech_Tinker>8</APM_Mech_Tinker>
         </escorts>
         <bossApparel>
           <li>
@@ -59,11 +60,10 @@
       <li>
         <bossCount>1</bossCount>
         <escorts>
-          <Mech_Militor>10</Mech_Militor>
-          <Mech_Scyther>6</Mech_Scyther>
-          <Mech_Tunneler>2</Mech_Tunneler>
-          <Mech_CentipedeBlaster>3</Mech_CentipedeBlaster>
-          <Mech_Centurion>1</Mech_Centurion>
+          <APM_Mech_Frostivus>14</APM_Mech_Frostivus>
+          <Mech_Legionary>8</Mech_Legionary>
+          <Mech_Centurion>5</Mech_Centurion>
+          <APM_Mech_Tinker>12</APM_Mech_Tinker>
         </escorts>
         <bossApparel>
           <li>
@@ -71,14 +71,13 @@
           </li>
         </bossApparel>
       </li>
-      <li>
+      <li> <!-- Good luck -->
         <bossCount>1</bossCount>
         <escorts>
-          <Mech_Militor>12</Mech_Militor>
-          <Mech_Lancer>8</Mech_Lancer>
-          <Mech_CentipedeBlaster>4</Mech_CentipedeBlaster>
-          <Mech_Diabolus>1</Mech_Diabolus>
-          <Mech_Centurion>1</Mech_Centurion>
+          <APM_Mech_Frostivus>22</APM_Mech_Frostivus>
+          <Mech_Legionary>18</Mech_Legionary>
+          <Mech_Centurion>8</Mech_Centurion>
+          <APM_Mech_Tinker>16</APM_Mech_Tinker>
         </escorts>
         <bossApparel>
           <li>
